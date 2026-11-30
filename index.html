@@ -1,0 +1,1761 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d38">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fintrust">
+<meta name="color-scheme" content="light">
+<title>Fintrust Power Backup Sizer</title>
+<style>
+:root{
+  --ink:#12211f; --ink-2:#3c4f4c; --muted:#6b7f7c; --line:#d8e3e0; --bg:#f3f7f6;
+  --card:#ffffff; --brand:#0b3d38; --brand-2:#0f5a52; --accent:#e8a13a; --accent-2:#c9821f;
+  --ok:#1d7a5f; --warn:#b45309; --bad:#b42318; --radius:10px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.01em}
+a{color:var(--brand-2)}
+header{background:linear-gradient(135deg,var(--brand) 0%,#123c37 60%,#17332f 100%);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .mark{font-weight:800;letter-spacing:.14em;font-size:17px;color:#fff}
+.brand .mark span{color:var(--accent)}
+.brand .sub{font-size:12px;color:#b8d2cd;letter-spacing:.02em}
+header .spacer{flex:1}
+.hdr-actions{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.hbtn{background:rgba(255,255,255,.08);color:#e8f4f1;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.16)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden}
+.lang button{background:transparent;color:#cfe5e1;border:0;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.04em}
+.lang button.on{background:var(--accent);color:#231603}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);padding:0 18px;display:flex;gap:2px;overflow-x:auto;position:sticky;top:0;z-index:20}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:13px 14px 11px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+nav.tabs button:hover{color:var(--brand)}
+nav.tabs button.on{color:var(--brand);border-bottom-color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+.pane{display:none}
+.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(18,33,31,.04);min-width:0}
+.grid>*{min-width:0}
+.tbl-wrap{max-width:100%}
+.card>h3{font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:var(--brand-2);margin-bottom:4px}
+.card>.hint{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.field .u{color:var(--muted);font-weight:500}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(15,90,82,.25);border-color:var(--brand-2)}
+input[type=number]{font-variant-numeric:tabular-nums}
+textarea{resize:vertical;min-height:62px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);padding-top:22px}
+.chk input{width:16px;height:16px;accent-color:var(--brand-2)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#f7faf9}
+td input,td select{padding:6px 7px;border-radius:6px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.tbl-wrap table{border:0}
+#scenTbl{font-size:11.5px}
+#scenTbl th,#scenTbl td{padding:6px 4px}
+.tbl-wrap tr:last-child td{border-bottom:0}
+.btn{background:var(--brand-2);color:#fff;border:0;border-radius:7px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand)}
+.btn.ghost{background:#fff;color:var(--brand-2);border:1px solid var(--line)}
+.btn.ghost:hover{background:#f2f8f7}
+.btn.small{padding:6px 10px;font-size:12px}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f1c9c4}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;border:1px solid var(--line);border-left:3px solid var(--brand-2);border-radius:8px;padding:11px 13px}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.kpi .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .v small{font-size:12px;font-weight:600;color:var(--muted)}
+.kpi.good{border-left-color:var(--ok)}
+.kpi.warn{border-left-color:var(--accent)}
+.kpi.bad{border-left-color:var(--bad)}
+.msg{border-radius:8px;padding:10px 13px;margin-bottom:8px;font-size:13px;display:flex;gap:9px;align-items:flex-start}
+.msg.ok{background:#eff8f4;border:1px solid #bfe3d5;color:#14503c}
+.msg.warn{background:#fdf5e7;border:1px solid #f0d9ab;color:#7a4708}
+.msg.bad{background:#fdf0ee;border:1px solid #f3c6bf;color:#8a1f14}
+.msg .ic{font-weight:800}
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;max-width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin:6px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.pill.ok{background:#e3f4ec;color:#12604a}
+.pill.warn{background:#fbeccd;color:#7a4708}
+.pill.bad{background:#fbe0dc;color:#8a1f14}
+.pill.info{background:#e6efee;color:var(--brand-2)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.mono{font-family:var(--mono);font-size:12px}
+.formula{background:#f7faf9;border:1px dashed var(--line);border-radius:7px;padding:8px 10px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);margin-top:8px;word-break:break-word}
+details.adv{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+details.adv summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--brand-2);text-transform:uppercase;letter-spacing:.05em}
+.sec-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-2);margin:20px 0 10px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;padding:16px 22px;text-align:center}
+/* proposal */
+#proposal{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 38px;max-width:900px;margin:0 auto}
+#proposal h1{font-size:22px;color:var(--brand)}
+#proposal h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-2);margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+#proposal p{font-size:13px;color:var(--ink-2)}
+#proposal table{font-size:12.5px}
+#proposal .kpis{gap:8px}
+#proposal .kpi .v{font-size:17px}
+.pr-head{display:flex;justify-content:space-between;border-bottom:3px solid var(--brand);padding-bottom:14px;margin-bottom:6px}
+.pr-head .who{text-align:right;font-size:12px;color:var(--muted)}
+.disclaimer{font-size:10.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:22px;padding-top:10px}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;font-size:12px;color:var(--muted)}
+.sign div{border-top:1px solid #999;padding-top:6px}
+@media print{
+  body{background:#fff}
+  header,nav.tabs,footer,.noprint{display:none!important}
+  main{padding:0;max-width:none}
+  #proposal{border:0;padding:0;max-width:none}
+  #proposal h2{margin:13px 0 5px;padding-bottom:4px;font-size:12.5px}
+  #proposal p{font-size:11.8px;line-height:1.42}
+  #proposal table{font-size:11.2px}
+  #proposal .kpi .v{font-size:16px}
+  #proposal .sign{margin-top:22px}
+  #proposal .disclaimer{font-size:9.5px;margin-top:10px}
+  .pane{display:none!important}
+  .pane.on{display:block!important}
+  .card{break-inside:avoid;box-shadow:none}
+  tr{break-inside:avoid}
+  @page{margin:10mm}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mob{display:none}
+.hbtn .sm{display:none}
+.rowtoggle{display:none}
+@media (hover:hover){ .touch-only{display:none!important} }
+
+/* ===================== phones & small tablets ===================== */
+@media (max-width:760px){
+  html{-webkit-text-size-adjust:100%}
+  body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:rgba(15,90,82,.12)}
+  header{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));gap:8px}
+  .brand{flex:1 1 100%}
+  .brand .sub{display:none}
+  .brand .mark{font-size:16px}
+  header .spacer{display:none}
+  .hdr-actions{display:flex;gap:8px;width:100%;align-items:stretch}
+  .hdr-actions .lang{flex:0 0 auto}
+  .hdr-actions .lang button{min-height:44px;padding:0 14px;font-size:13px}
+  .hbtn{flex:1;min-height:44px;padding:0 8px;font-size:12.5px;white-space:nowrap}
+  .hbtn .lg{display:none}
+  .hbtn .sm{display:inline}
+  nav.tabs{padding:0 6px;gap:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{padding:14px 12px 12px;font-size:12.5px}
+  main{padding:14px 12px 36px}
+  .card{padding:14px;border-radius:12px}
+  .card>.hint{font-size:12px}
+  .grid{gap:12px}
+  input[type=text],input[type=number],input[type=date],select,textarea{font-size:16px;min-height:46px;padding:10px 12px}
+  textarea{min-height:92px}
+  .field label{font-size:12px}
+  .chk{padding-top:4px;min-height:44px}
+  .chk input{width:22px;height:22px}
+  .btn{min-height:46px;padding:11px 16px;font-size:14px}
+  .btn.small{min-height:42px;padding:8px 12px}
+  .mob{display:inline-block;font-size:11.5px;color:var(--muted);margin-top:4px}
+  .actions{position:sticky;bottom:0;z-index:15;margin:10px -12px 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(243,247,246,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px);flex-wrap:nowrap}
+  .actions .btn{flex:1;min-width:0;padding:11px 10px;font-size:13px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:10px 11px}
+  .kpi .v{font-size:18px}
+  .kpi .k{font-size:10px}
+  .msg{font-size:12.5px;padding:9px 11px}
+  .formula{font-size:10.5px;line-height:1.5}
+  /* load audit becomes one card per row */
+  #pane-loads .tbl-wrap{border:0;overflow:visible;border-radius:0}
+  #pane-loads table{display:block;width:100%;border:0}
+  #pane-loads thead{display:none}
+  #pane-loads tbody{display:block;width:100%}
+  #loadBody tr{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;
+    padding:12px 42px 12px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;background:#fff}
+  #loadBody tr:last-child{margin-bottom:0}
+  #loadBody tr:not(.open) .c-qty,#loadBody tr:not(.open) .c-watts,
+  #loadBody tr:not(.open) .c-hrs,#loadBody tr:not(.open) .c-duty{display:none}
+  #loadBody td{border:0;padding:0;display:block;min-width:0;width:auto}
+  #loadBody td.c-desc{grid-column:1/-1}
+  #loadBody td.c-idx{display:none}
+  #loadBody td.c-del{position:absolute;top:9px;right:9px;width:32px;display:flex;flex-direction:column;gap:5px}
+  #loadBody td.c-del .btn{width:32px;min-height:32px;padding:0;font-size:17px;line-height:1;border-radius:8px}
+  .rowtoggle{display:block;background:#fff;border:1px solid var(--line);color:var(--brand-2);border-radius:8px;width:32px;min-height:32px;padding:0;font-size:15px;line-height:1;cursor:pointer}
+  #loadBody td.c-kwh{font-size:15px;align-self:end}
+  #loadBody td.c-crit{display:flex;align-items:flex-end;justify-content:flex-end;gap:8px}
+  #loadBody td.c-crit::before{margin:0 0 2px}
+  #loadBody td.c-crit input{width:28px;height:28px;accent-color:var(--brand-2)}
+  #loadBody td[data-label]::before{content:attr(data-label);display:block;font-size:9.5px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+  #loadBody td input[type=text]{min-height:42px}
+  /* wide tables scroll, first column stays */
+  .tbl-wrap{-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  #scenTbl{min-width:600px}
+  #sensTbl{min-width:500px}
+  #scenTbl th:first-child,#scenTbl td:first-child{position:sticky;left:0;background:#fff;z-index:2;box-shadow:1px 0 0 var(--line)}
+  #scenTbl thead th:first-child{background:#f7faf9}
+  #chartDispatch svg{min-width:620px}
+  .legend{font-size:11px;gap:12px}
+  #testOut .msg{flex-wrap:wrap;gap:6px 9px}
+  #testOut .msg>span:last-child{margin-left:auto}
+  #proposal{padding:20px 15px;border-radius:12px}
+  #proposal h1{font-size:19px}
+  #proposal .kpis{grid-template-columns:repeat(2,1fr)}
+  #proposal table{min-width:0;font-size:11px}
+  #proposal th,#proposal td{padding:5px 4px}
+  #proposal .prchart{overflow-x:auto}
+  #proposal .prchart svg{min-width:560px}
+  .sign{grid-template-columns:1fr;gap:32px}
+  .pr-head{flex-direction:column;gap:8px}
+  .pr-head .who{text-align:left}
+}
+@media print{
+  #proposal .prchart{overflow:visible}
+  #proposal .prchart svg{min-width:0}
+}
+@media (max-width:400px){
+  .kpi .v{font-size:16.5px}
+  #loadBody tr{grid-template-columns:1fr 1fr}
+  .actions .btn{font-size:12px;padding:10px 6px}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="mark">FIN<span>TRUST</span></div>
+    <div class="sub" data-i18n="app.tagline">Power backup sizing &amp; savings simulator</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="hdr-actions">
+    <div class="lang" role="group" aria-label="Language">
+      <button id="langEN" onclick="setLang('en')">EN</button>
+      <button id="langFR" onclick="setLang('fr')">FR</button>
+    </div>
+    <button class="hbtn touch-only" onclick="shareProject()" data-i18n="btn.share">Share</button>
+    <button class="hbtn" onclick="saveProject()"><span class="lg" data-i18n="btn.save">Save project</span><span class="sm" data-i18n="btn.save.s">Save</span></button>
+    <button class="hbtn" onclick="document.getElementById('fileIn').click()"><span class="lg" data-i18n="btn.load">Load project</span><span class="sm" data-i18n="btn.load.s">Load</span></button>
+  </div>
+  <input id="fileIn" type="file" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="loadProject(event)">
+</header>
+
+<nav class="tabs">
+  <button data-pane="project" class="on" data-i18n="tab.project">Project</button>
+  <button data-pane="loads" data-i18n="tab.loads">Load audit</button>
+  <button data-pane="outage" data-i18n="tab.outage">Grid &amp; outages</button>
+  <button data-pane="equipment" data-i18n="tab.equipment">Equipment &amp; finance</button>
+  <button data-pane="results" data-i18n="tab.results">Results</button>
+  <button data-pane="proposal" data-i18n="tab.proposal">Client proposal</button>
+</nav>
+
+<main>
+
+<!-- ============ PROJECT ============ -->
+<section class="pane on" id="pane-project">
+  <div class="card">
+    <h3 data-i18n="pr.title">Site identity</h3>
+    <p class="hint" data-i18n="pr.hint">Start here. Every field feeds the sizing engine and the client proposal.</p>
+    <div class="grid g3">
+      <div class="field"><label data-i18n="pr.name">Site / company name</label><input type="text" data-bind="meta.siteName" placeholder="Hotel Le Littoral"></div>
+      <div class="field"><label data-i18n="pr.sector">Sector</label>
+        <select data-bind="meta.sector">
+          <option value="hotel" data-i18n="sector.hotel">Hotel</option>
+          <option value="resort" data-i18n="sector.resort">Resort</option>
+          <option value="restaurant" data-i18n="sector.restaurant">Restaurant</option>
+          <option value="supermarket" data-i18n="sector.supermarket">Supermarket</option>
+          <option value="coldstore" data-i18n="sector.coldstore">Cold store</option>
+          <option value="clinic" data-i18n="sector.clinic">Clinic</option>
+          <option value="bank" data-i18n="sector.bank">Bank / ATM</option>
+          <option value="office" data-i18n="sector.office">Office</option>
+          <option value="other" data-i18n="sector.other">Other</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="pr.city">City / quarter</label><input type="text" data-bind="meta.city" placeholder="Douala — Bonapriso"></div>
+      <div class="field"><label data-i18n="pr.country">Country</label><input type="text" data-bind="meta.country"></div>
+      <div class="field"><label data-i18n="pr.consultant">Consultant</label><input type="text" data-bind="meta.consultant" placeholder="Fintrust"></div>
+      <div class="field"><label data-i18n="pr.date">Study date</label><input type="date" data-bind="meta.date"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="op.title">Operating profile</h3>
+    <p class="hint" data-i18n="op.hint">Used to build the 8,760-hour critical-load profile from your daily kWh figure.</p>
+    <div class="grid g4">
+      <div class="field"><label><span data-i18n="op.start">Business hours from</span> <span class="u">(h)</span></label><input type="number" min="0" max="24" step="1" data-bind="op.bizStart"></div>
+      <div class="field"><label><span data-i18n="op.end">Business hours to</span> <span class="u">(h)</span></label><input type="number" min="0" max="24" step="1" data-bind="op.bizEnd"></div>
+      <div class="field"><label><span data-i18n="op.base">Night base-load share</span> <span class="u">(0–1)</span></label><input type="number" min="0" max="1" step="0.05" data-bind="op.baseFrac"></div>
+      <div class="field"><label><span data-i18n="op.surge">Motor starting surge factor</span> <span class="u">(×)</span></label><input type="number" min="1" max="5" step="0.1" data-bind="op.surgeFactor"></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="field"><label data-i18n="pr.notes">Site notes</label><textarea data-bind="meta.notes" placeholder="Critical-load list agreed with GM on …"></textarea></div>
+      <div class="field"><label data-i18n="pr.scope">Scope options</label>
+        <label class="chk" style="padding-top:4px"><input type="checkbox" data-bind="scope.reuseGenset"> <span data-i18n="pr.reuse">Reuse the existing genset (exclude it from CAPEX)</span></label>
+        <label class="chk" style="padding-top:6px"><input type="checkbox" data-bind="scope.includePV"> <span data-i18n="pr.pv">Add solar PV now (phase 2 option)</span></label>
+        <label class="chk" style="padding-top:6px"><input type="checkbox" data-bind="scope.monitoring"> <span data-i18n="pr.mon">Include remote monitoring &amp; reporting</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="row actions"><button class="btn ghost" onclick="resetProject()" data-i18n="btn.reset">Start over</button><button class="btn" onclick="go('loads')" data-i18n="btn.next">Next: load audit →</button></div>
+</section>
+
+<!-- ============ LOADS ============ -->
+<section class="pane" id="pane-loads">
+  <div class="card">
+    <div class="row between">
+      <div><h3 data-i18n="ld.title">Load inventory</h3><p class="hint" data-i18n="ld.hint">Tick “critical” only for loads the business cannot operate without. Criticality drives cost more than any equipment choice.</p></div>
+      <div class="row">
+        <select id="preset" style="min-width:210px"><option value="" data-i18n="ld.preset">Add a typical load…</option></select>
+        <button class="btn ghost small" onclick="addLoad()" data-i18n="ld.add">+ Blank row</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:26px">#</th>
+          <th data-i18n="ld.desc">Description</th>
+          <th class="num" style="width:62px" data-i18n="ld.qty">Qty</th>
+          <th class="num" style="width:82px" data-i18n="ld.watts">Watts</th>
+          <th class="num" style="width:74px" data-i18n="ld.hrs">h/day</th>
+          <th class="num" style="width:74px" data-i18n="ld.duty">Duty %</th>
+          <th class="num" style="width:88px" data-i18n="ld.kwh">kWh/day</th>
+          <th style="width:82px" data-i18n="ld.crit">Critical</th>
+          <th style="width:38px"></th>
+        </tr></thead>
+        <tbody id="loadBody"></tbody>
+      </table>
+    </div>
+    <span class="mob" data-i18n="ld.tapedit">Tap ✎ on a row to edit its numbers.</span>
+    <div class="grid g4" style="margin-top:16px">
+      <div class="kpi"><div class="k" data-i18n="ld.tot">Total consumption</div><div class="v" id="kTot">—</div></div>
+      <div class="kpi good"><div class="k" data-i18n="ld.totc">Critical consumption</div><div class="v" id="kCrit">—</div></div>
+      <div class="kpi warn"><div class="k" data-i18n="ld.peak">Critical peak</div><div class="v" id="kPeak">—</div></div>
+      <div class="kpi"><div class="k" data-i18n="ld.critshare">Critical share</div><div class="v" id="kShare">—</div></div>
+    </div>
+    <p class="small muted" style="margin-top:10px" data-i18n="ld.peaknote">Critical peak is the sum of critical loads running together — a conservative figure used for inverter sizing.</p>
+  </div>
+  <div class="row actions"><button class="btn ghost" onclick="go('project')" data-i18n="btn.back">← Back</button><button class="btn" onclick="go('outage')" data-i18n="btn.next">Next: grid &amp; outages →</button></div>
+</section>
+
+<!-- ============ OUTAGE ============ -->
+<section class="pane" id="pane-outage">
+  <div class="card">
+    <h3 data-i18n="og.title">Shedding schedule</h3>
+    <p class="hint" data-i18n="og.hint">Enter SOCADEL's published windows. The simulation applies them every week, then adds the unexpected outages you measured.</p>
+    <div class="tbl-wrap" style="max-width:520px">
+      <table>
+        <thead><tr><th data-i18n="og.from">From (h)</th><th data-i18n="og.to">To (h)</th><th></th></tr></thead>
+        <tbody id="winBody"></tbody>
+      </table>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost small" onclick="addWindow()" data-i18n="og.addwin">+ Add window</button></div>
+    <div class="grid g4" style="margin-top:18px">
+      <div class="field"><label><span data-i18n="og.days">Shedding days per week</span> <span class="u">(1–7)</span></label><input type="number" min="1" max="7" step="1" data-bind="outage.daysPerWeek"></div>
+      <div class="field"><label><span data-i18n="og.extra">Unexpected outages</span> <span class="u">(h/week)</span></label><input type="number" min="0" max="80" step="1" data-bind="outage.extraHrsWeek"></div>
+      <div class="field"><label data-i18n="og.auto">Annual outage hours (calculated)</label><input type="text" id="outAnnual" readonly></div>
+      <div class="field"><label data-i18n="og.perday">Average per day (calculated)</label><input type="text" id="outPerDay" readonly></div>
+    </div>
+    <div class="formula" id="outFormula"></div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="ec.title">Energy costs</h3>
+    <p class="hint" data-i18n="ec.hint">The comparison is only as honest as these three numbers. Use bills and receipts.</p>
+    <div class="grid g4">
+      <div class="field"><label><span data-i18n="ec.tariff">Grid tariff</span> <span class="u">(XAF/kWh)</span></label><input type="number" min="0" step="1" data-bind="grid.tariff"></div>
+      <div class="field"><label><span data-i18n="ec.fixed">Fixed charge</span> <span class="u">(XAF/month)</span></label><input type="number" min="0" step="500" data-bind="grid.fixed"></div>
+      <div class="field"><label><span data-i18n="ec.kwh">Grid consumption</span> <span class="u">(kWh/month)</span></label><input type="number" min="0" step="50" data-bind="grid.monthlyKWh"></div>
+      <div class="field"><label><span data-i18n="ec.diesel">Diesel price</span> <span class="u">(XAF/L)</span></label><input type="number" min="0" step="5" data-bind="fuel.price"></div>
+    </div>
+  </div>
+  <div class="row actions"><button class="btn ghost" onclick="go('loads')" data-i18n="btn.back">← Back</button><button class="btn" onclick="go('equipment')" data-i18n="btn.next">Next: equipment →</button></div>
+</section>
+
+<!-- ============ EQUIPMENT ============ -->
+<section class="pane" id="pane-equipment">
+  <div class="card">
+    <h3 data-i18n="eq.targets">Design targets</h3>
+    <p class="hint" data-i18n="eq.targetshint">These four numbers define the architecture. The defaults are Fintrust's standard design rules.</p>
+    <div class="grid g4">
+      <div class="field"><label><span data-i18n="eq.autonomy">Autonomy</span> <span class="u">(h of critical load)</span></label><input type="number" min="1" max="48" step="0.5" data-bind="design.autonomyH"></div>
+      <div class="field"><label><span data-i18n="eq.charge">Genset charge window</span> <span class="u">(h)</span></label><input type="number" min="1" max="12" step="0.5" data-bind="design.chargeH"></div>
+      <div class="field"><label><span data-i18n="eq.loading">Target genset loading</span> <span class="u">(0–1)</span></label><input type="number" min="0.3" max="1" step="0.05" data-bind="design.targetLoad"></div>
+      <div class="field"><label><span data-i18n="eq.floor">Battery floor (SOC)</span> <span class="u">(0–1)</span></label><input type="number" min="0.05" max="0.6" step="0.05" data-bind="design.socMin"></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="field"><label><span data-i18n="eq.minload">Minimum safe genset loading</span> <span class="u">(0–1)</span></label><input type="number" min="0.2" max="0.6" step="0.05" data-bind="design.minLoad"></div>
+      <div class="field"><label><span data-i18n="eq.minrun">Minimum genset run time</span> <span class="u">(h)</span></label><input type="number" min="1" max="8" step="0.5" data-bind="design.minRun"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="eq.batt">Battery bank</h3>
+    <div class="grid g3">
+      <div class="field"><label data-i18n="eq.chem">Chemistry</label>
+        <select data-bind="batt.chem" onchange="applyChem()">
+          <option value="lifepo4" data-i18n="eq.lifepo4">LiFePO4 (recommended)</option>
+          <option value="gel" data-i18n="eq.gel">Tubular gel</option>
+          <option value="agm" data-i18n="eq.agm">AGM / sealed lead-acid</option>
+          <option value="flooded" data-i18n="eq.flooded">Flooded lead-acid</option>
+        </select>
+      </div>
+      <div class="field"><label><span data-i18n="eq.dod">Usable depth of discharge</span> <span class="u">(0–1)</span></label><input type="number" min="0.3" max="1" step="0.05" data-bind="batt.dod"></div>
+      <div class="field"><label><span data-i18n="eq.rte">Round-trip efficiency</span> <span class="u">(0–1)</span></label><input type="number" min="0.7" max="1" step="0.01" data-bind="batt.rte"></div>
+      <div class="field"><label><span data-i18n="eq.cost">Installed cost</span> <span class="u">(XAF/kWh usable)</span></label><input type="number" min="0" step="5000" data-bind="batt.costKWh"></div>
+      <div class="field"><label><span data-i18n="eq.cycles">Cycle life at this DoD</span> <span class="u">(cycles)</span></label><input type="number" min="200" step="100" data-bind="batt.cycles"></div>
+      <div class="field"><label><span data-i18n="eq.cal">Calendar life</span> <span class="u">(years)</span></label><input type="number" min="2" max="25" step="1" data-bind="batt.calendarLife"></div>
+    </div>
+    <div class="formula" id="battFormula"></div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="eq.inv">Inverter, charger and genset</h3>
+    <div class="grid g3">
+      <div class="field"><label><span data-i18n="eq.pf">Power factor</span> <span class="u">(0–1)</span></label><input type="number" min="0.7" max="1" step="0.01" data-bind="inv.pf"></div>
+      <div class="field"><label><span data-i18n="eq.invcost">Hybrid inverter cost</span> <span class="u">(XAF/kVA)</span></label><input type="number" min="0" step="5000" data-bind="inv.costKVA"></div>
+      <div class="field"><label><span data-i18n="eq.gencost">Genset cost</span> <span class="u">(XAF/kVA installed)</span></label><input type="number" min="0" step="5000" data-bind="gen.costKVA"></div>
+      <div class="field"><label><span data-i18n="eq.maint">Genset maintenance</span> <span class="u">(XAF/run hour)</span></label><input type="number" min="0" step="500" data-bind="gen.maintPerHour"></div>
+    </div>
+    <details class="adv"><summary data-i18n="eq.adv">Advanced: fuel curve</summary>
+      <p class="small muted" style="margin:8px 0" data-i18n="eq.fuelhint">Fuel burn is modelled as a fixed no-load term plus a specific consumption term. Typical diesel: 8 % of rated fuel at idle, 0.20 L per kWh delivered.</p>
+      <div class="grid g2">
+        <div class="field"><label><span data-i18n="eq.noload">No-load fuel fraction</span> <span class="u">(of rated, 0–0.3)</span></label><input type="number" min="0" max="0.3" step="0.01" data-bind="gen.noLoadFrac"></div>
+        <div class="field"><label><span data-i18n="eq.slope">Specific consumption</span> <span class="u">(L/kWh)</span></label><input type="number" min="0.1" max="0.4" step="0.01" data-bind="gen.slope"></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="eq.pv">Solar PV (optional)</h3>
+    <div class="grid g3">
+      <div class="field"><label><span data-i18n="eq.kwp">PV capacity</span> <span class="u">(kWp)</span></label><input type="number" min="0" step="0.5" data-bind="pv.kwp"></div>
+      <div class="field"><label><span data-i18n="eq.yield">Specific yield</span> <span class="u">(kWh/kWp/day)</span></label><input type="number" min="0" max="8" step="0.1" data-bind="pv.yieldDay"></div>
+      <div class="field"><label><span data-i18n="eq.pvcost">Installed cost</span> <span class="u">(XAF/kWp)</span></label><input type="number" min="0" step="10000" data-bind="pv.costKwp"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="eq.fin">Costs and financial assumptions</h3>
+    <div class="grid g4">
+      <div class="field"><label><span data-i18n="eq.bos">Installation &amp; BOS</span> <span class="u">(% of equipment)</span></label><input type="number" min="0" max="40" step="1" data-bind="fin.bosPct"></div>
+      <div class="field"><label><span data-i18n="eq.cont">Contingency</span> <span class="u">(%)</span></label><input type="number" min="0" max="20" step="1" data-bind="fin.contingencyPct"></div>
+      <div class="field"><label><span data-i18n="eq.mon">Monitoring hardware</span> <span class="u">(XAF)</span></label><input type="number" min="0" step="10000" data-bind="fin.monitoringCost"></div>
+      <div class="field"><label><span data-i18n="eq.monop">Monitoring &amp; O&amp;M</span> <span class="u">(XAF/year)</span></label><input type="number" min="0" step="10000" data-bind="fin.monitoringOpex"></div>
+      <div class="field"><label><span data-i18n="eq.disc">Discount rate</span> <span class="u">(%)</span></label><input type="number" min="0" max="40" step="0.5" data-bind="fin.discountPct"></div>
+      <div class="field"><label><span data-i18n="eq.life">Project life</span> <span class="u">(years)</span></label><input type="number" min="3" max="25" step="1" data-bind="fin.lifeYears"></div>
+      <div class="field"><label><span data-i18n="eq.desc">Diesel price escalation</span> <span class="u">(%/year)</span></label><input type="number" min="0" max="20" step="0.5" data-bind="fin.dieselEscPct"></div>
+      <div class="field"><label><span data-i18n="eq.gride">Grid tariff escalation</span> <span class="u">(%/year)</span></label><input type="number" min="0" max="20" step="0.5" data-bind="fin.gridEscPct"></div>
+    </div>
+  </div>
+  <div class="row actions"><button class="btn ghost" onclick="go('outage')" data-i18n="btn.back">← Back</button><button class="btn" onclick="go('results')" data-i18n="btn.sim">Run simulation →</button></div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="pane" id="pane-results">
+  <div id="warnings"></div>
+
+  <div class="card">
+    <div class="row between">
+      <div><h3 data-i18n="rs.system">Recommended system</h3><p class="hint" id="sysSub">—</p></div>
+      <div class="row"><span class="pill info" id="designBadge">—</span></div>
+    </div>
+    <div class="kpis" id="kpiGrid"></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card" style="margin:0">
+      <h3 data-i18n="rs.sizing">Sizing detail</h3>
+      <div class="tbl-wrap"><table id="sizingTbl"></table></div>
+      <p class="small muted" style="margin-top:8px" data-i18n="sz.note">The genset is sized for charger power plus coincident critical load, not for the whole building — that is what keeps it at 60–80 % loading instead of idling.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 data-i18n="rs.scen">Scenario comparison</h3>
+      <div class="tbl-wrap"><table id="scenTbl"></table></div><span class="mob" data-i18n="hint.swipe">Swipe the table sideways →</span>
+      <p class="small muted" style="margin-top:8px" data-i18n="rs.scenhint">Diesel-only is today's practice: the same genset serving the whole outage. The hybrid uses the battery first and runs the genset only to recharge. Scenarios with unmet energy show a low cost because the lost load is not priced here — downtime is what the client pays for.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="rs.dispatch">Dispatch over a typical week</h3>
+    <p class="hint" data-i18n="rs.dispatchhint">State of charge, grid availability and genset running hours for the first seven days of the simulation.</p>
+    <div class="chart" id="chartDispatch"></div>
+    <span class="mob" data-i18n="hint.swipe">Swipe the chart sideways →</span>
+    <div class="legend">
+      <span><i style="background:#0f5a52"></i><span data-i18n="rs.lg1">State of charge</span></span>
+      <span><i style="background:#f3d9a4"></i><span data-i18n="rs.lg2">Grid outage</span></span>
+      <span><i style="background:#e8a13a"></i><span data-i18n="rs.lg3">Genset running</span></span>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card" style="margin:0">
+      <h3 data-i18n="rs.fuel">Monthly diesel consumption</h3>
+      <div class="chart" id="chartFuel"></div>
+      <div class="legend">
+        <span><i style="background:#b42318"></i><span data-i18n="rs.lg4">Diesel-only</span></span>
+        <span><i style="background:#0f5a52"></i><span data-i18n="rs.lg5">Hybrid</span></span>
+      </div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 data-i18n="rs.cash">Cumulative cash flow</h3>
+      <div class="chart" id="chartCash"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="rs.sens">Sensitivity of payback</h3>
+    <p class="hint" data-i18n="rs.senshint">How the payback moves when the three uncertain inputs are wrong. If payback stays acceptable at the pessimistic end, the project is robust.</p>
+    <div class="tbl-wrap"><table id="sensTbl"></table></div>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="rs.test">Model self-test</h3>
+    <p class="hint" data-i18n="rs.testhint">Invariant checks that must pass before the numbers are shown to a client.</p>
+    <div id="testOut"></div>
+    <button class="btn ghost small" style="margin-top:10px" onclick="runTests(true)" data-i18n="rs.runtest">Run checks</button>
+  </div>
+
+  <div class="row actions"><button class="btn ghost" onclick="go('equipment')" data-i18n="btn.back">← Back</button><button class="btn" onclick="go('proposal')" data-i18n="btn.prop">Build client proposal →</button></div>
+</section>
+
+<!-- ============ PROPOSAL ============ -->
+<section class="pane" id="pane-proposal">
+  <div class="row between noprint" style="margin-bottom:14px">
+    <button class="btn ghost" onclick="go('results')" data-i18n="btn.back">← Back</button>
+    <button class="btn" onclick="window.print()" data-i18n="btn.print">Print / save as PDF</button>
+  </div>
+  <div id="proposal"></div>
+</section>
+
+</main>
+
+<footer>
+  <span data-i18n="foot.1">Fintrust Power Backup Sizer — engineering estimate, not a substitute for a measured site survey.</span>
+  <span> · </span><span data-i18n="foot.2">Defaults calibrated for Cameroon / CEMAC (230/400 V, 50 Hz).</span>
+</footer>
+
+<script>
+/* ==========================================================================
+   FINTRUST SIZER — single file, offline, EN/FR
+   ========================================================================== */
+"use strict";
+
+const I18N = {
+en: {
+  "app.tagline":"Power backup sizing & savings simulator",
+  "btn.save":"Save project","btn.load":"Load project","btn.save.s":"Save","btn.load.s":"Load","btn.share":"Share","btn.reset":"Start over","btn.next":"Next →","btn.back":"← Back",
+  "btn.sim":"Run simulation →","btn.prop":"Build client proposal →","btn.print":"Print / save as PDF",
+  "tab.project":"Project","tab.loads":"Load audit","tab.outage":"Grid & outages",
+  "tab.equipment":"Equipment & finance","tab.results":"Results","tab.proposal":"Client proposal",
+  "pr.title":"Site identity","pr.hint":"Start here. Every field feeds the sizing engine and the client proposal.",
+  "pr.name":"Site / company name","pr.sector":"Sector","pr.city":"City / quarter","pr.country":"Country",
+  "pr.consultant":"Consultant","pr.date":"Study date","pr.notes":"Site notes","pr.scope":"Scope options",
+  "pr.reuse":"Reuse the existing genset (exclude it from CAPEX)",
+  "pr.pv":"Add solar PV now (phase 2 option)","pr.mon":"Include remote monitoring & reporting",
+  "sector.hotel":"Hotel","sector.resort":"Resort","sector.restaurant":"Restaurant","sector.supermarket":"Supermarket",
+  "sector.coldstore":"Cold store","sector.clinic":"Clinic","sector.bank":"Bank / ATM","sector.office":"Office","sector.other":"Other",
+  "op.title":"Operating profile","op.hint":"Used to build the 8,760-hour critical-load profile from your daily kWh figure.",
+  "op.start":"Business hours from","op.end":"Business hours to","op.base":"Night base-load share","op.surge":"Motor starting surge factor",
+  "ld.title":"Load inventory","ld.hint":"Tick “critical” only for loads the business cannot operate without. Criticality drives cost more than any equipment choice.",
+  "ld.preset":"Add a typical load…","ld.add":"+ Blank row","ld.desc":"Description","ld.qty":"Qty","ld.watts":"Watts",
+  "ld.hrs":"h/day","ld.duty":"Duty %","ld.kwh":"kWh/day","ld.crit":"Critical",
+  "ld.tot":"Total consumption","ld.totc":"Critical consumption","ld.peak":"Critical peak","ld.critshare":"Critical share",
+  "ld.peaknote":"Critical peak is the sum of critical loads running together — a conservative figure used for inverter sizing.",
+  "ld.tapedit":"Tap ✎ on a row to edit its numbers.",
+  "og.title":"Shedding schedule","og.hint":"Enter SOCADEL's published windows. The simulation applies them every week, then adds the unexpected outages you measured.",
+  "og.from":"From (h)","og.to":"To (h)","og.addwin":"+ Add window","og.days":"Shedding days per week",
+  "og.extra":"Unexpected outages","og.auto":"Annual outage hours (calculated)","og.perday":"Average per day (calculated)",
+  "ec.title":"Energy costs","ec.hint":"The comparison is only as honest as these three numbers. Use bills and receipts.",
+  "ec.tariff":"Grid tariff","ec.fixed":"Fixed charge","ec.kwh":"Grid consumption","ec.diesel":"Diesel price",
+  "eq.targets":"Design targets","eq.targetshint":"These four numbers define the architecture. The defaults are Fintrust's standard design rules.",
+  "eq.autonomy":"Autonomy","eq.charge":"Genset charge window","eq.loading":"Target genset loading","eq.floor":"Battery floor (SOC)",
+  "eq.minload":"Minimum safe genset loading","eq.minrun":"Minimum genset run time",
+  "eq.batt":"Battery bank","eq.chem":"Chemistry","eq.lifepo4":"LiFePO4 (recommended)","eq.gel":"Tubular gel",
+  "eq.agm":"AGM / sealed lead-acid","eq.flooded":"Flooded lead-acid","eq.dod":"Usable depth of discharge",
+  "eq.rte":"Round-trip efficiency","eq.cost":"Installed cost","eq.cycles":"Cycle life at this DoD","eq.cal":"Calendar life",
+  "eq.inv":"Inverter, charger and genset","eq.pf":"Power factor","eq.invcost":"Hybrid inverter cost","eq.gencost":"Genset cost",
+  "eq.maint":"Genset maintenance","eq.adv":"Advanced: fuel curve",
+  "eq.fuelhint":"Fuel burn is modelled as a fixed no-load term plus a specific consumption term. Typical diesel: 8 % of rated fuel at idle, 0.20 L per kWh delivered.",
+  "eq.noload":"No-load fuel fraction","eq.slope":"Specific consumption","eq.pv":"Solar PV (optional)","eq.kwp":"PV capacity",
+  "eq.yield":"Specific yield","eq.pvcost":"Installed cost","eq.fin":"Costs and financial assumptions",
+  "eq.bos":"Installation & BOS","eq.cont":"Contingency","eq.mon":"Monitoring hardware","eq.monop":"Monitoring & O&M",
+  "eq.disc":"Discount rate","eq.life":"Project life","eq.desc":"Diesel price escalation","eq.gride":"Grid tariff escalation",
+  "rs.system":"Recommended system","rs.sizing":"Sizing detail","rs.scen":"Scenario comparison",
+  "rs.scenhint":"Diesel-only is today's practice: the same genset serving the whole outage. The hybrid uses the battery first and runs the genset only to recharge. Scenarios with unmet energy show a low cost because the lost load is not priced here — downtime is what the client pays for.",
+  "rs.dispatch":"Dispatch over a typical week","rs.dispatchhint":"State of charge, grid availability and genset running hours for the first seven days of the simulation.",
+  "rs.lg1":"State of charge","rs.lg2":"Grid outage","rs.lg3":"Genset running","rs.lg4":"Diesel-only","rs.lg5":"Hybrid",
+  "rs.fuel":"Monthly diesel consumption","rs.cash":"Cumulative cash flow","rs.sens":"Sensitivity of payback",
+  "rs.senshint":"How the payback moves when the three uncertain inputs are wrong. If payback stays acceptable at the pessimistic end, the project is robust.",
+  "rs.test":"Model self-test","rs.testhint":"Invariant checks that must pass before the numbers are shown to a client.","rs.runtest":"Run checks",
+  "foot.1":"Fintrust Power Backup Sizer — engineering estimate, not a substitute for a measured site survey.",
+  "foot.2":"Defaults calibrated for Cameroon / CEMAC (230/400 V, 50 Hz).",
+  "u.h":"h","u.kw":"kW","u.kwh":"kWh","u.kva":"kVA","u.l":"L","u.pct":"%","u.xaf":"XAF","u.yr":"yr","u.perday":"/day","u.peryr":"/yr",
+  "k.bank":"Usable battery","k.bankn":"Battery nameplate","k.inv":"Inverter / charger","k.gen":"Genset",
+  "k.fuel":"Diesel avoided","k.payback":"Payback","k.npv":"NPV","k.unmet":"Unmet critical energy",
+  "k.saving":"Annual saving","k.capex":"Incremental CAPEX","k.lcoe":"Cost of backup energy","k.hours":"Genset hours avoided",
+  "sz.e":"Critical energy per day","sz.peak":"Critical peak demand","sz.aut":"Design autonomy","sz.usable":"Usable battery capacity",
+  "sz.name":"Battery nameplate capacity","sz.inv":"Inverter continuous rating","sz.chg":"Charger power required","sz.gen":"Genset rating",
+  "sz.load":"Resulting genset load factor","sz.charge":"Recharge time at full charger power","sz.dod":"Depth of discharge used",
+  "sz.note":"The genset is sized for charger power plus coincident critical load, not for the whole building — that is what keeps it at 60–80 % loading instead of idling.",
+  "sc.name":"Scenario","sc.fuel":"Diesel","sc.hours":"Genset hours","sc.unmet":"Unmet energy","sc.cost":"Annual cost","sc.co2":"CO₂",
+  "sc.grid":"Grid only (no backup)","sc.diesel":"Diesel only (today)","sc.hybrid":"Hybrid (proposed)","sc.pv":"Hybrid + PV","sc.battery":"Battery only",
+  "w.title":"Design warnings","w.ok":"No design warnings. The system meets Fintrust's sizing rules.",
+  "w.noLoads":"No critical loads are selected. Tick at least one load as critical.",
+  "w.lowLoad":"Genset would run at {p} of rating, below the {m} minimum. Enlarge the charger or reduce the genset rating — light loading causes wet stacking.",
+  "w.charge":"Recharge window is {h} h. Fintrust's rule is 3–6 h; a longer window means a smaller charger and a longer genset run.",
+  "w.auto":"Autonomy ({a} h) is shorter than the longest single outage on the schedule ({b} h). The genset will cover the gap — confirm this is acceptable.",
+  "w.lead":"Lead-acid at this depth of discharge will need replacement every {y} years. That cost is included in the model — show it to the client.",
+  "w.share":"Critical loads are {p} of total consumption. Re-check the critical list: every kW here is paid for twice, in battery and in inverter.",
+  "w.unmet":"{p} of critical energy is still unmet. Increase autonomy or generator capacity.",
+  "w.surge":"The inverter must absorb a {s} kVA starting surge. Confirm the chosen model's surge rating.",
+  "t.energy":"Energy balance closes (served + unmet = demand)",
+  "t.soc":"Battery state of charge stays within its floor and ceiling",
+  "t.mono":"More autonomy produces a larger battery",
+  "t.payback":"Hybrid consumes less diesel than diesel-only",
+  "t.pass":"PASS","t.fail":"FAIL",
+  "sens.base":"Base case","sens.low":"−{p}","sens.high":"+{p}","sens.fuel":"Diesel price","sens.outage":"Outage hours",
+  "sens.batt":"Battery cost","sens.load":"Critical load","sens.payback":"Payback (years)",
+  "pr.doc":"Power backup proposal","pr.for":"Prepared for","pr.by":"Prepared by","pr.date":"Date",
+  "pr.exec":"Executive summary","pr.exec1":"{site} loses grid power for about {h} hours per day. Today that outage is covered by a diesel generator running at low load, which is expensive per kWh and hard on the engine. Fintrust proposes backing up only the critical loads with a battery bank, and using the generator for short, high-efficiency charging runs.",
+  "pr.exec2":"The system protects {kw} kW of critical load — {list}. It carries the site for {a} hours without the generator, then recharges in about {c} hours.",
+  "pr.crit":"Critical loads protected",
+  "pr.fin":"The financial case","pr.fin1":"Over a year the hybrid burns {l} litres of diesel against {lb} litres today — a {p} reduction, worth {x} at current prices. Maintenance falls with genset hours, from {hb} to {hh} hours per year.",
+  "pr.fin2":"Incremental investment is {capex}. Annual saving is {save}, giving a simple payback of {pb} years and a net present value of {npv} over {life} years at a {d} discount rate.",
+  "pr.env":"Environmental and operational benefit","pr.env1":"Avoided diesel also avoids about {co2} tonnes of CO₂ per year, plus the noise and exhaust of {hrs} generator hours. Critical loads stay live through every shed window; the generator covers any outage longer than the battery.",
+  "pr.scope":"Scope of supply","pr.scope1":"Hybrid inverter/charger with MPPT input, LiFePO4 battery bank, critical-loads sub-panel, automatic transfer switch, metering and remote monitoring. Installation, commissioning and operator training included. Generator {gen}.",
+  "pr.genReuse":"reused — existing unit retained","pr.genNew":"supplied new, {k} kVA",
+  "pr.assump":"Assumptions and limits","pr.assump1":"This is an engineering estimate based on the load audit and outage data recorded on site. It excludes building works, tax and import duty unless stated. Battery life depends on duty cycle and ambient temperature; the replacement reserve is included in the operating cost. Final sizing is confirmed after a seven-day measurement period.",
+  "pr.next":"Next steps","pr.next1":"1. Validate the critical-load list with the general manager.  2. Install a seven-day logger at the main incomer.  3. Confirm the commercial structure — purchase, lease-to-own, or energy-as-a-service.  4. Sign the supply agreement and schedule installation.",
+  "pr.sign1":"For Fintrust","pr.sign2":"For the client",
+  "pr.kpiSave":"Annual saving","pr.kpiPay":"Payback","pr.kpiFuel":"Diesel avoided","pr.kpiUp":"Critical uptime",
+  "p.splitac":"Split AC 1.5 kW","p.windowac":"Window AC 1.2 kW","p.coldroom":"Cold room 3 kW","p.display":"Display fridge 400 W",
+  "p.freezer":"Chest freezer 350 W","p.led":"LED light 12 W","p.socket":"Guest-room sockets","p.it":"IT rack / POS 900 W",
+  "p.pump":"Water pump 2.2 kW","p.kitchen":"Kitchen equipment 8 kW","p.lift":"Elevator 7.5 kW","p.cctv":"CCTV & security 400 W",
+  "p.desc":"New load",
+  "msg.saved":"Project saved as a JSON file.","msg.loaded":"Project loaded.","msg.badfile":"That file could not be read as a Fintrust project.",
+  "hint.swipe":"Swipe sideways →","msg.resetq":"Start over with the demo hotel and discard the current project?"
+},
+fr: {
+  "app.tagline":"Dimensionnement et simulation d’économies pour l’alimentation de secours",
+  "btn.save":"Enregistrer","btn.load":"Ouvrir","btn.save.s":"Enreg.","btn.load.s":"Ouvrir","btn.share":"Partager","btn.reset":"Réinitialiser","btn.next":"Suivant →","btn.back":"← Retour",
+  "btn.sim":"Lancer la simulation →","btn.prop":"Générer la proposition →","btn.print":"Imprimer / PDF",
+  "tab.project":"Projet","tab.loads":"Bilan des charges","tab.outage":"Réseau & coupures",
+  "tab.equipment":"Équipement & finance","tab.results":"Résultats","tab.proposal":"Proposition client",
+  "pr.title":"Identité du site","pr.hint":"Commencez ici. Chaque champ alimente le moteur de dimensionnement et la proposition client.",
+  "pr.name":"Nom du site / de l’entreprise","pr.sector":"Secteur","pr.city":"Ville / quartier","pr.country":"Pays",
+  "pr.consultant":"Consultant","pr.date":"Date de l’étude","pr.notes":"Notes sur le site","pr.scope":"Options de périmètre",
+  "pr.reuse":"Réutiliser le groupe existant (exclu du CAPEX)",
+  "pr.pv":"Ajouter le solaire PV maintenant (option phase 2)","pr.mon":"Inclure la supervision à distance et le reporting",
+  "sector.hotel":"Hôtel","sector.resort":"Complexe hôtelier","sector.restaurant":"Restaurant","sector.supermarket":"Supermarché",
+  "sector.coldstore":"Entrepôt frigorifique","sector.clinic":"Clinique","sector.bank":"Banque / GAB","sector.office":"Bureaux","sector.other":"Autre",
+  "op.title":"Profil d’exploitation","op.hint":"Sert à construire le profil horaire des charges critiques (8 760 h) à partir de la consommation journalière.",
+  "op.start":"Heures d’activité — début","op.end":"Heures d’activité — fin","op.base":"Part de charge de base la nuit","op.surge":"Facteur de démarrage moteur",
+  "ld.title":"Inventaire des charges","ld.hint":"Ne cochez « critique » que pour les charges sans lesquelles l’entreprise ne peut pas fonctionner. La criticité pèse plus lourd que tout choix d’équipement.",
+  "ld.preset":"Ajouter une charge type…","ld.add":"+ Ligne vide","ld.desc":"Description","ld.qty":"Qté","ld.watts":"Watts",
+  "ld.hrs":"h/jour","ld.duty":"Facteur %","ld.kwh":"kWh/jour","ld.crit":"Critique",
+  "ld.tot":"Consommation totale","ld.totc":"Consommation critique","ld.peak":"Pointe critique","ld.critshare":"Part critique",
+  "ld.peaknote":"La pointe critique est la somme des charges critiques fonctionnant ensemble — une hypothèse prudente pour dimensionner l’onduleur.",
+  "ld.tapedit":"Touchez ✎ sur une ligne pour modifier ses valeurs.",
+  "og.title":"Programme de délestage","og.hint":"Saisissez les plages publiées par la SOCADEL. La simulation les applique chaque semaine, puis ajoute les coupures imprévues mesurées.",
+  "og.from":"De (h)","og.to":"À (h)","og.addwin":"+ Ajouter une plage","og.days":"Jours de délestage par semaine",
+  "og.extra":"Coupures imprévues","og.auto":"Heures de coupure par an (calculé)","og.perday":"Moyenne par jour (calculé)",
+  "ec.title":"Coûts de l’énergie","ec.hint":"La comparaison ne vaut que ce que valent ces trois chiffres. Utilisez factures et reçus.",
+  "ec.tariff":"Tarif réseau","ec.fixed":"Redevance fixe","ec.kwh":"Consommation réseau","ec.diesel":"Prix du gazole",
+  "eq.targets":"Objectifs de conception","eq.targetshint":"Ces quatre valeurs définissent l’architecture. Les valeurs par défaut sont les règles de Fintrust.",
+  "eq.autonomy":"Autonomie","eq.charge":"Fenêtre de charge du groupe","eq.loading":"Taux de charge visé du groupe","eq.floor":"Plancher batterie (SOC)",
+  "eq.minload":"Charge minimale admissible du groupe","eq.minrun":"Durée minimale de fonctionnement",
+  "eq.batt":"Parc de batteries","eq.chem":"Technologie","eq.lifepo4":"LiFePO4 (recommandé)","eq.gel":"Gel tubulaire",
+  "eq.agm":"AGM / plomb étanche","eq.flooded":"Plomb ouvert","eq.dod":"Profondeur de décharge utile",
+  "eq.rte":"Rendement aller-retour","eq.cost":"Coût installé","eq.cycles":"Cycles à cette profondeur","eq.cal":"Durée de vie calendaire",
+  "eq.inv":"Onduleur, chargeur et groupe","eq.pf":"Facteur de puissance","eq.invcost":"Coût de l’onduleur hybride","eq.gencost":"Coût du groupe",
+  "eq.maint":"Maintenance du groupe","eq.adv":"Avancé : courbe de consommation",
+  "eq.fuelhint":"La consommation est modélisée par un terme à vide et un terme proportionnel. Diesel typique : 8 % de la consommation nominale au ralenti, 0,20 L par kWh fourni.",
+  "eq.noload":"Consommation à vide","eq.slope":"Consommation spécifique","eq.pv":"Solaire PV (option)","eq.kwp":"Puissance PV",
+  "eq.yield":"Productible spécifique","eq.pvcost":"Coût installé","eq.fin":"Coûts et hypothèses financières",
+  "eq.bos":"Installation & BOS","eq.cont":"Aléas","eq.mon":"Matériel de supervision","eq.monop":"Supervision & maintenance",
+  "eq.disc":"Taux d’actualisation","eq.life":"Durée du projet","eq.desc":"Indexation du gazole","eq.gride":"Indexation du tarif réseau",
+  "rs.system":"Système recommandé","rs.sizing":"Détail du dimensionnement","rs.scen":"Comparaison des scénarios",
+  "rs.scenhint":"Le scénario 100 % diesel représente la pratique actuelle : le même groupe couvre toute la coupure. L’hybride utilise d’abord la batterie et ne fait tourner le groupe que pour recharger. Les scénarios avec énergie non servie affichent un coût faible car la charge perdue n’est pas valorisée ici — c’est pourtant la coupure que le client paie.",
+  "rs.dispatch":"Fonctionnement sur une semaine type","rs.dispatchhint":"État de charge, disponibilité du réseau et heures de marche du groupe sur les sept premiers jours.",
+  "rs.lg1":"État de charge","rs.lg2":"Coupure réseau","rs.lg3":"Groupe en marche","rs.lg4":"100 % diesel","rs.lg5":"Hybride",
+  "rs.fuel":"Consommation mensuelle de gazole","rs.cash":"Trésorerie cumulée","rs.sens":"Sensibilité du temps de retour",
+  "rs.senshint":"Effet d’une erreur sur les trois données les plus incertaines. Si le retour reste acceptable dans le cas pessimiste, le projet est robuste.",
+  "rs.test":"Auto-test du modèle","rs.testhint":"Contrôles d’invariants à valider avant de présenter les chiffres au client.","rs.runtest":"Lancer les contrôles",
+  "foot.1":"Fintrust Power Backup Sizer — estimation d’ingénierie, ne remplace pas une étude de site instrumentée.",
+  "foot.2":"Valeurs par défaut calibrées pour le Cameroun / CEMAC (230/400 V, 50 Hz).",
+  "u.h":"h","u.kw":"kW","u.kwh":"kWh","u.kva":"kVA","u.l":"L","u.pct":"%","u.xaf":"XAF","u.yr":"ans","u.perday":"/jour","u.peryr":"/an",
+  "k.bank":"Batterie utile","k.bankn":"Capacité nominale","k.inv":"Onduleur / chargeur","k.gen":"Groupe électrogène",
+  "k.fuel":"Gazole évité","k.payback":"Retour sur invest.","k.npv":"VAN","k.unmet":"Énergie critique non servie",
+  "k.saving":"Économie annuelle","k.capex":"CAPEX additionnel","k.lcoe":"Coût du kWh de secours","k.hours":"Heures de groupe évitées",
+  "sz.e":"Énergie critique par jour","sz.peak":"Pointe critique","sz.aut":"Autonomie retenue","sz.usable":"Capacité utile de la batterie",
+  "sz.name":"Capacité nominale de la batterie","sz.inv":"Puissance continue de l’onduleur","sz.chg":"Puissance de charge requise","sz.gen":"Puissance du groupe",
+  "sz.load":"Taux de charge obtenu du groupe","sz.charge":"Temps de recharge à pleine puissance","sz.dod":"Profondeur de décharge utilisée",
+  "sz.note":"Le groupe est dimensionné pour la puissance du chargeur plus la charge critique simultanée, et non pour tout le bâtiment : c’est ce qui le maintient à 60–80 % de charge au lieu de tourner à vide.",
+  "sc.name":"Scénario","sc.fuel":"Gazole","sc.hours":"Heures groupe","sc.unmet":"Énergie non servie","sc.cost":"Coût annuel","sc.co2":"CO₂",
+  "sc.grid":"Réseau seul (sans secours)","sc.diesel":"100 % diesel (actuel)","sc.hybrid":"Hybride (proposé)","sc.pv":"Hybride + PV","sc.battery":"Batterie seule",
+  "w.title":"Alertes de conception","w.ok":"Aucune alerte. Le système respecte les règles de dimensionnement Fintrust.",
+  "w.noLoads":"Aucune charge critique sélectionnée. Cochez au moins une charge critique.",
+  "w.lowLoad":"Le groupe tournerait à {p} de sa puissance, sous le minimum de {m}. Augmentez le chargeur ou réduisez la puissance du groupe — une faible charge encrasse le moteur.",
+  "w.charge":"La fenêtre de recharge est de {h} h. La règle Fintrust est 3–6 h ; une fenêtre plus longue signifie un chargeur plus petit et un groupe qui tourne plus longtemps.",
+  "w.auto":"L’autonomie ({a} h) est inférieure à la plus longue coupure du programme ({b} h). Le groupe couvrira l’écart — confirmez que c’est acceptable.",
+  "w.lead":"Le plomb à cette profondeur de décharge devra être remplacé tous les {y} ans. Ce coût est intégré au modèle — montrez-le au client.",
+  "w.share":"Les charges critiques représentent {p} de la consommation totale. Revoyez la liste : chaque kW se paie deux fois, en batterie et en onduleur.",
+  "w.unmet":"{p} de l’énergie critique reste non servie. Augmentez l’autonomie ou la puissance du groupe.",
+  "w.surge":"L’onduleur doit absorber une pointe de démarrage de {s} kVA. Vérifiez la capacité de surcharge du modèle retenu.",
+  "t.energy":"Bilan d’énergie équilibré (servi + non servi = demande)",
+  "t.soc":"L’état de charge reste entre le plancher et le plafond",
+  "t.mono":"Plus d’autonomie donne une batterie plus grande",
+  "t.payback":"L’hybride consomme moins de gazole que le 100 % diesel",
+  "t.pass":"OK","t.fail":"ÉCHEC",
+  "sens.base":"Cas de base","sens.low":"−{p}","sens.high":"+{p}","sens.fuel":"Prix du gazole","sens.outage":"Heures de coupure",
+  "sens.batt":"Coût batterie","sens.load":"Charge critique","sens.payback":"Retour (ans)",
+  "pr.doc":"Proposition d’alimentation de secours","pr.for":"Préparée pour","pr.by":"Préparée par","pr.date":"Date",
+  "pr.exec":"Synthèse","pr.exec1":"{site} subit environ {h} heures de coupure par jour. Aujourd’hui, ces coupures sont couvertes par un groupe diesel tournant à faible charge : coûteux au kWh et éprouvant pour le moteur. Fintrust propose de secourir uniquement les charges critiques par un parc de batteries, et de n’utiliser le groupe que pour de courtes recharges à haut rendement.",
+  "pr.exec2":"Le système protège {kw} kW de charges critiques — {list}. Il assure {a} heures d’autonomie sans le groupe, puis se recharge en environ {c} heures.",
+  "pr.crit":"Charges critiques secourues",
+  "pr.fin":"Le dossier financier","pr.fin1":"Sur un an, l’hybride consomme {l} litres de gazole contre {lb} litres aujourd’hui, soit {p} de moins, valant {x} aux prix actuels. La maintenance baisse avec les heures de marche, de {hb} à {hh} heures par an.",
+  "pr.fin2":"L’investissement additionnel est de {capex}. L’économie annuelle est de {save}, soit un retour simple en {pb} ans et une VAN de {npv} sur {life} ans à {d} d’actualisation.",
+  "pr.env":"Bénéfice environnemental et opérationnel","pr.env1":"Le gazole évité évite aussi environ {co2} tonnes de CO₂ par an, ainsi que le bruit et les fumées de {hrs} heures de groupe. Les charges critiques restent alimentées à chaque plage de délestage ; le groupe couvre toute coupure plus longue que la batterie.",
+  "pr.scope":"Périmètre de fourniture","pr.scope1":"Onduleur/chargeur hybride avec entrée MPPT, parc LiFePO4, tableau des charges critiques, inverseur de source automatique, comptage et supervision à distance. Installation, mise en service et formation incluses. Groupe électrogène {gen}.",
+  "pr.genReuse":"réutilisé — groupe existant conservé","pr.genNew":"neuf, {k} kVA",
+  "pr.assump":"Hypothèses et limites","pr.assump1":"Estimation d’ingénierie fondée sur le bilan des charges et les coupures relevées sur site. Hors travaux du bâtiment, taxes et droits de douane sauf mention. La durée de vie de la batterie dépend du cyclage et de la température ambiante ; la provision de remplacement est incluse dans les coûts d’exploitation. Le dimensionnement final est confirmé après sept jours de mesure.",
+  "pr.next":"Prochaines étapes","pr.next1":"1. Valider la liste des charges critiques avec la direction.  2. Installer un enregistreur sept jours au point de livraison.  3. Confirmer le montage commercial — achat, location-vente ou service énergétique.  4. Signer le contrat et planifier l’installation.",
+  "pr.sign1":"Pour Fintrust","pr.sign2":"Pour le client",
+  "pr.kpiSave":"Économie annuelle","pr.kpiPay":"Retour","pr.kpiFuel":"Gazole évité","pr.kpiUp":"Continuité critique",
+  "p.splitac":"Split 1,5 kW","p.windowac":"Climatiseur 1,2 kW","p.coldroom":"Chambre froide 3 kW","p.display":"Vitrine réfrigérée 400 W",
+  "p.freezer":"Congélateur 350 W","p.led":"Éclairage LED 12 W","p.socket":"Prises chambres","p.it":"Baie informatique / TPE 900 W",
+  "p.pump":"Pompe à eau 2,2 kW","p.kitchen":"Équipement de cuisine 8 kW","p.lift":"Ascenseur 7,5 kW","p.cctv":"Vidéosurveillance 400 W",
+  "p.desc":"Nouvelle charge",
+  "msg.saved":"Projet enregistré au format JSON.","msg.loaded":"Projet chargé.","msg.badfile":"Ce fichier n’est pas un projet Fintrust lisible.",
+  "hint.swipe":"Balayez horizontalement →","msg.resetq":"Recommencer avec l’hôtel de démonstration et abandonner le projet en cours ?"
+}
+};
+
+let LANG = "en";
+const t = k => (I18N[LANG] && I18N[LANG][k]) || (I18N.en[k] || k);
+const tf = (k, vars) => t(k).replace(/\{(\w+)\}/g, (m, n) => (vars[n] !== undefined ? vars[n] : m));
+
+/* ---------------- defaults ---------------- */
+const CHEM = {
+  lifepo4:{dod:.9, rte:.95, costKWh:400000, cycles:6000, cal:12},
+  gel:    {dod:.6, rte:.90, costKWh:260000, cycles:1800, cal:7},
+  agm:    {dod:.5, rte:.88, costKWh:280000, cycles:900,  cal:5},
+  flooded:{dod:.5, rte:.85, costKWh:240000, cycles:700,  cal:4}
+};
+
+const PRESETS = [
+  {k:"p.splitac", desc:"Split AC 1.5 kW", qty:1, watts:1500, hrs:8, duty:60, critical:false},
+  {k:"p.windowac", desc:"Window AC 1.2 kW", qty:1, watts:1200, hrs:8, duty:60, critical:false},
+  {k:"p.coldroom", desc:"Cold room 3 kW", qty:1, watts:3000, hrs:24, duty:45, critical:true},
+  {k:"p.display", desc:"Display fridge 400 W", qty:1, watts:400, hrs:24, duty:40, critical:true},
+  {k:"p.freezer", desc:"Chest freezer 350 W", qty:1, watts:350, hrs:24, duty:40, critical:true},
+  {k:"p.led", desc:"LED light 12 W", qty:1, watts:12, hrs:12, duty:90, critical:true},
+  {k:"p.socket", desc:"Guest-room sockets", qty:1, watts:120, hrs:6, duty:70, critical:false},
+  {k:"p.it", desc:"IT rack / POS 900 W", qty:1, watts:900, hrs:24, duty:100, critical:true},
+  {k:"p.pump", desc:"Water pump 2.2 kW", qty:1, watts:2200, hrs:5, duty:100, critical:true},
+  {k:"p.kitchen", desc:"Kitchen equipment 8 kW", qty:1, watts:8000, hrs:5, duty:60, critical:false},
+  {k:"p.lift", desc:"Elevator 7.5 kW", qty:1, watts:7500, hrs:4, duty:40, critical:false},
+  {k:"p.cctv", desc:"CCTV & security 400 W", qty:1, watts:400, hrs:24, duty:100, critical:true}
+];
+
+const today = new Date().toISOString().slice(0,10);
+let UID = 1;
+
+function demoState(){
+  return {
+    meta:{siteName:"Hotel Le Littoral", sector:"hotel", city:"Douala — Bonapriso", country:"Cameroun",
+      consultant:"Fintrust", date:today, notes:"Critical-load list agreed with the GM. Cold room and POS are non-negotiable."},
+    op:{bizStart:6, bizEnd:23, baseFrac:.55, surgeFactor:1.5},
+    scope:{reuseGenset:true, includePV:false, monitoring:true},
+    grid:{tariff:99, fixed:15000, monthlyKWh:19250},
+    fuel:{price:850},
+    outage:{daysPerWeek:7, extraHrsWeek:4, windows:[{id:1,start:8,end:19}]},
+    design:{autonomyH:10, chargeH:4, targetLoad:.75, socMin:.15, minLoad:.4, minRun:2},
+    batt:{chem:"lifepo4", dod:.9, rte:.95, costKWh:400000, cycles:6000, calendarLife:10},
+    inv:{pf:.9, costKVA:120000},
+    gen:{costKVA:180000, maintPerHour:1200, noLoadFrac:.08, slope:.20},
+    pv:{kwp:10, yieldDay:4.2, costKwp:700000},
+    fin:{bosPct:12, contingencyPct:5, monitoringCost:400000, monitoringOpex:60000,
+      discountPct:10, lifeYears:12, dieselEscPct:5, gridEscPct:2},
+    loads:[
+      {id:1, desc:"Guest-room lighting & sockets", qty:60, watts:120, hrs:6, duty:70, critical:false},
+      {id:2, desc:"Corridor & emergency lighting", qty:80, watts:12, hrs:12, duty:90, critical:true},
+      {id:3, desc:"Reception & front office", qty:1, watts:1200, hrs:24, duty:80, critical:true},
+      {id:4, desc:"IT rack, POS & reservations", qty:1, watts:900, hrs:24, duty:100, critical:true},
+      {id:5, desc:"Restaurant fridges", qty:6, watts:350, hrs:24, duty:40, critical:true},
+      {id:6, desc:"Bar fridges", qty:3, watts:300, hrs:24, duty:40, critical:true},
+      {id:7, desc:"Cold room 2.5 kW", qty:1, watts:2500, hrs:24, duty:45, critical:true},
+      {id:8, desc:"Borehole water pump", qty:1, watts:2200, hrs:5, duty:100, critical:true},
+      {id:9, desc:"Kitchen equipment", qty:1, watts:8000, hrs:5, duty:60, critical:false},
+      {id:10, desc:"Guest-room split AC", qty:60, watts:1200, hrs:8, duty:60, critical:false},
+      {id:11, desc:"Restaurant AC", qty:3, watts:2500, hrs:10, duty:70, critical:false},
+      {id:12, desc:"Elevator", qty:1, watts:7500, hrs:4, duty:40, critical:false},
+      {id:13, desc:"Lobby & terrace lighting", qty:1, watts:2000, hrs:14, duty:60, critical:false},
+      {id:14, desc:"CCTV, gate & security", qty:1, watts:400, hrs:24, duty:100, critical:true},
+      {id:15, desc:"Pool pump", qty:1, watts:1500, hrs:6, duty:100, critical:false},
+      {id:16, desc:"Laundry", qty:1, watts:6000, hrs:4, duty:50, critical:false}
+    ]
+  };
+}
+
+let S = demoState();
+
+/* ---------------- helpers ---------------- */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+const LOC = () => (LANG === "fr" ? "fr-FR" : "en-GB");
+function fmt(n, d=0){
+  if (!isFinite(n)) return "—";
+  return new Intl.NumberFormat(LOC(), {minimumFractionDigits:d, maximumFractionDigits:d}).format(n);
+}
+const money = n => fmt(Math.round(n)) + " " + t("u.xaf");
+function fmtK(n){
+  if (!isFinite(n)) return "—";
+  if (Math.abs(n) >= 1e6) return fmt(n/1e6, 1) + " M";
+  if (Math.abs(n) >= 1e3) return fmt(n/1e3, 0) + " k";
+  return fmt(n, 0);
+}
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+function getPath(o, p){ return p.split(".").reduce((a,k)=> (a == null ? undefined : a[k]), o); }
+function setPath(o, p, v){
+  const ks = p.split("."); const last = ks.pop();
+  let cur = o; ks.forEach(k => { if (cur[k] == null || typeof cur[k] !== "object") cur[k] = {}; cur = cur[k]; });
+  cur[last] = v;
+}
+
+/* ---------------- navigation & language ---------------- */
+function go(pane){
+  $$(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + pane));
+  $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.pane === pane));
+  window.scrollTo({top:0, behavior:"smooth"});
+  if (pane === "results") recalc();
+  if (pane === "proposal") renderProposal();
+}
+
+function applyI18n(){
+  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.documentElement.lang = LANG;
+  $("#langEN").classList.toggle("on", LANG === "en");
+  $("#langFR").classList.toggle("on", LANG === "fr");
+}
+
+function setLang(l){
+  LANG = l;
+  applyI18n();
+  fillPresets();
+  renderLoads();
+  renderWindows();
+  updateTotals();
+  updateOutageSummary();
+  recalc();
+  if ($("#pane-proposal").classList.contains("on")) renderProposal();
+}
+
+/* ---------------- binding ---------------- */
+function bindAll(){
+  $$("[data-bind]").forEach(el => {
+    const path = el.dataset.bind;
+    const v = getPath(S, path);
+    if (el.type === "checkbox") el.checked = !!v;
+    else el.value = (v === undefined || v === null) ? "" : v;
+    const ev = (el.tagName === "SELECT" || el.type === "checkbox" || el.type === "date") ? "change" : "input";
+    el.addEventListener(ev, () => {
+      let val;
+      if (el.type === "checkbox") val = el.checked;
+      else if (el.type === "number") val = num(el.value);
+      else val = el.value;
+      setPath(S, path, val);
+      if (path === "batt.chem") return;
+      scheduleRecalc();
+      if (path.startsWith("op.")) updateTotals();
+      if (path.startsWith("outage.")) updateOutageSummary();
+    });
+  });
+}
+
+/* ---------------- loads ---------------- */
+function fillPresets(){
+  const sel = $("#preset");
+  sel.innerHTML = `<option value="">${esc(t("ld.preset"))}</option>` +
+    PRESETS.map((p,i) => `<option value="${i}">${esc(t(p.k))}</option>`).join("");
+  sel.onchange = () => {
+    if (sel.value === "") return;
+    const p = PRESETS[+sel.value];
+    S.loads.push({id:UID++, desc:p.desc, qty:p.qty, watts:p.watts, hrs:p.hrs, duty:p.duty, critical:p.critical});
+    renderLoads(); updateTotals(); recalc(); sel.value = "";
+  };
+}
+
+function renderLoads(){
+  const body = $("#loadBody");
+  const openIds = new Set(Array.from(document.querySelectorAll("#loadBody tr.open")).map(tr => tr.dataset.id));
+  body.innerHTML = S.loads.map((l,i) => `
+    <tr data-id="${l.id}">
+      <td class="num muted c-idx">${i+1}</td>
+      <td class="c-desc"><input type="text" value="${esc(l.desc)}" data-lid="${l.id}" data-f="desc"></td>
+      <td class="c-qty" data-label="${esc(t("ld.qty"))}"><input type="number" inputmode="decimal" class="num" min="0" step="1" value="${l.qty}" data-lid="${l.id}" data-f="qty"></td>
+      <td class="c-watts" data-label="${esc(t("ld.watts"))}"><input type="number" inputmode="decimal" class="num" min="0" step="10" value="${l.watts}" data-lid="${l.id}" data-f="watts"></td>
+      <td class="c-hrs" data-label="${esc(t("ld.hrs"))}"><input type="number" inputmode="decimal" class="num" min="0" max="24" step="0.5" value="${l.hrs}" data-lid="${l.id}" data-f="hrs"></td>
+      <td class="c-duty" data-label="${esc(t("ld.duty"))}"><input type="number" inputmode="decimal" class="num" min="0" max="100" step="5" value="${l.duty}" data-lid="${l.id}" data-f="duty"></td>
+      <td class="num mono c-kwh" data-label="${esc(t("ld.kwh"))}" id="lkd-${l.id}">${fmt(loadKwh(l),1)}</td>
+      <td class="c-crit" data-label="${esc(t("ld.crit"))}"><input type="checkbox" ${l.critical?"checked":""} data-lid="${l.id}" data-f="critical"></td>
+      <td class="c-del">
+        <button class="rowtoggle" onclick="toggleRow(${l.id})" aria-label="Edit">✎</button>
+        <button class="btn danger small" onclick="delLoad(${l.id})" aria-label="Delete">×</button>
+      </td>
+    </tr>`).join("");
+
+  openIds.forEach(id => {
+    const tr = body.querySelector('tr[data-id="' + id + '"]');
+    if (tr) tr.classList.add("open");
+  });
+
+  body.querySelectorAll("[data-lid]").forEach(el => {
+    el.addEventListener(el.type === "checkbox" ? "change" : "input", () => {
+      const l = S.loads.find(x => x.id === +el.dataset.lid);
+      if (!l) return;
+      const f = el.dataset.f;
+      if (f === "critical") l.critical = el.checked;
+      else if (f === "desc") l.desc = el.value;
+      else l[f] = num(el.value);
+      const cell = $("#lkd-" + l.id);
+      if (cell) cell.textContent = fmt(loadKwh(l), 1);
+      updateTotals(); scheduleRecalc();
+    });
+  });
+}
+
+const loadKwh = l => (l.qty * l.watts * l.hrs * (l.duty/100)) / 1000;
+const loadPeak = l => (l.qty * l.watts * (l.duty/100)) / 1000;
+
+function addLoad(){
+  S.loads.push({id:UID++, desc:t("p.desc"), qty:1, watts:100, hrs:8, duty:100, critical:false});
+  renderLoads(); updateTotals(); recalc();
+  const rows = document.querySelectorAll("#loadBody tr");
+  if (rows.length) rows[rows.length-1].classList.add("open");
+}
+function toggleRow(id){
+  const tr = document.querySelector('#loadBody tr[data-id="' + id + '"]');
+  if (tr) tr.classList.toggle("open");
+}
+function delLoad(id){
+  S.loads = S.loads.filter(l => l.id !== id);
+  renderLoads(); updateTotals(); recalc();
+}
+
+function updateTotals(){
+  let tot = 0, crit = 0, peak = 0;
+  S.loads.forEach(l => { const e = loadKwh(l); tot += e; if (l.critical){ crit += e; peak += loadPeak(l); } });
+  $("#kTot").innerHTML = fmt(tot,1) + " <small>" + t("u.kwh") + "</small>";
+  $("#kCrit").innerHTML = fmt(crit,1) + " <small>" + t("u.kwh") + "</small>";
+  $("#kPeak").innerHTML = fmt(peak,1) + " <small>" + t("u.kw") + "</small>";
+  $("#kShare").innerHTML = tot > 0 ? fmt(100*crit/tot,0) + " <small>" + t("u.pct") + "</small>" : "—";
+}
+
+/* ---------------- outage windows ---------------- */
+function renderWindows(){
+  const body = $("#winBody");
+  body.innerHTML = S.outage.windows.map(w => `
+    <tr>
+      <td><input type="number" min="0" max="24" step="0.5" value="${w.start}" data-wid="${w.id}" data-f="start"></td>
+      <td><input type="number" min="0" max="24" step="0.5" value="${w.end}" data-wid="${w.id}" data-f="end"></td>
+      <td><button class="btn danger small" onclick="delWindow(${w.id})">×</button></td>
+    </tr>`).join("");
+  body.querySelectorAll("[data-wid]").forEach(el => {
+    el.addEventListener("input", () => {
+      const w = S.outage.windows.find(x => x.id === +el.dataset.wid);
+      if (!w) return;
+      w[el.dataset.f] = num(el.value);
+      updateOutageSummary(); scheduleRecalc();
+    });
+  });
+}
+function addWindow(){
+  S.outage.windows.push({id:UID++, start:12, end:14});
+  renderWindows(); updateOutageSummary(); recalc();
+}
+function delWindow(id){
+  S.outage.windows = S.outage.windows.filter(w => w.id !== id);
+  renderWindows(); updateOutageSummary(); recalc();
+}
+const windowHours = () => S.outage.windows.reduce((a,w) => a + Math.max(0, w.end - w.start), 0);
+
+function updateOutageSummary(){
+  const wh = windowHours();
+  const days = clamp(S.outage.daysPerWeek, 0, 7);
+  const annual = wh * days * 52 + S.outage.extraHrsWeek * 52;
+  $("#outAnnual").value = fmt(annual, 0) + " h";
+  $("#outPerDay").value = fmt(annual/365, 1) + " h / " + t("u.perday").replace("/","");
+  $("#outFormula").textContent =
+    `${fmt(wh,1)} h/day × ${fmt(days,0)} days × 52 + ${fmt(S.outage.extraHrsWeek,0)} h/week × 52 = ${fmt(annual,0)} h/year`;
+}
+
+/* ---------------- chemistry defaults ---------------- */
+function applyChem(){
+  const c = CHEM[S.batt.chem] || CHEM.lifepo4;
+  S.batt.dod = c.dod; S.batt.rte = c.rte; S.batt.costKWh = c.costKWh;
+  S.batt.cycles = c.cycles; S.batt.calendarLife = c.cal;
+  $$('[data-bind^="batt."]').forEach(el => {
+    const v = getPath(S, el.dataset.bind);
+    el.value = v;
+  });
+  recalc();
+}
+
+function calcBase(){
+  const s = sizeSystem(S);
+  return {usable:s.usable, nameplate:s.nameplate, cyclesPerYear:s.cyclesPerYear};
+}
+function renderBattFormula(){
+  const el = $("#battFormula");
+  if (!el) return;
+  const usable = calcBase().usable;
+  el.textContent = LANG === "fr"
+    ? `Utile = E_crit × autonomie / 24 = ${fmt(usable,1)} kWh · Nominal = utile / DoD = ${fmt(usable/Math.max(.1,S.batt.dod),1)} kWh · Cycles/an ≤ ${fmt(calcBase().cyclesPerYear,0)}`
+    : `Usable = E_crit × autonomy / 24 = ${fmt(usable,1)} kWh · Nameplate = usable / DoD = ${fmt(usable/Math.max(.1,S.batt.dod),1)} kWh · Cycles/yr ≤ ${fmt(calcBase().cyclesPerYear,0)}`;
+}
+
+/* ---------------- recalc scheduling ---------------- */
+let recalcTimer = null;
+function scheduleRecalc(){ clearTimeout(recalcTimer); recalcTimer = setTimeout(recalc, 220); }
+
+/* ============================ ENGINE ============================ */
+const INVERTER_SIZES = [3,5,8,10,12,15,20,25,30,40,50,60,80,100,125,150,200,250];
+const GENSET_SIZES   = [10,15,20,25,30,40,50,60,80,100,125,150,200,250,300,400,500];
+const GEN_PF = 0.8;
+
+function stdSize(v, arr){
+  if (!isFinite(v) || v <= 0) return 0;
+  for (const s of arr) if (v <= s * 1.0001) return s;
+  return Math.ceil(v/100)*100;
+}
+
+function critTotals(st){
+  let e = 0, peak = 0;
+  st.loads.forEach(l => { if (l.critical) { e += loadKwh(l); peak += loadPeak(l); } });
+  return {e, peak};
+}
+
+function inBiz(h, st){
+  const a = st.op.bizStart, b = st.op.bizEnd;
+  if (a === b) return false;
+  return a < b ? (h >= a && h < b) : (h >= a || h < b);
+}
+
+/* hourly critical-load profile, kW, normalised so the daily sum = E_crit */
+function hourlyProfile(st){
+  const {e} = critTotals(st);
+  const bf = clamp(st.op.baseFrac, 0, 1);
+  const w = [];
+  for (let h = 0; h < 24; h++) w.push(bf + (inBiz(h, st) ? (1-bf) : 0));
+  const sum = w.reduce((a,b) => a+b, 0) || 1;
+  return w.map(x => e * x / sum);
+}
+
+/* deterministic outage calendar: published windows + unexplained hours */
+function buildOutage(st){
+  const flags = new Uint8Array(8760);
+  const days = clamp(st.outage.daysPerWeek, 0, 7);
+  const wins = st.outage.windows.filter(w => w.end > w.start);
+  for (let d = 0; d < 365; d++){
+    if (d % 7 >= days) continue;
+    for (const w of wins){
+      const a = clamp(Math.floor(w.start), 0, 24), b = clamp(Math.ceil(w.end), 0, 24);
+      for (let h = a; h < b; h++) flags[d*24 + h] = 1;
+    }
+  }
+  let seed = 12345;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+  const need0 = Math.round(st.outage.extraHrsWeek);
+  for (let wk = 0; wk < 52; wk++){
+    let need = need0, tries = 0;
+    while (need > 0 && tries < 400){
+      const idx = wk*168 + Math.floor(rnd()*168);
+      if (idx < 8760 && !flags[idx]) { flags[idx] = 1; need--; }
+      tries++;
+    }
+  }
+  let annual = 0, longest = 0, run = 0;
+  for (let i = 0; i < 8760; i++){
+    if (flags[i]) { annual++; run++; if (run > longest) longest = run; }
+    else run = 0;
+  }
+  return {flags, annual, longest};
+}
+
+function sizeSystem(st){
+  const {e, peak} = critTotals(st);
+  const aut = Math.max(0, st.design.autonomyH);
+  const dod = clamp(st.batt.dod, 0.1, 1);
+  const usable = e * aut / 24;
+  const nameplate = usable / dod;
+  const pf = clamp(st.inv.pf, 0.5, 1);
+  const invReq = peak / pf;
+  const inverterKVA = stdSize(invReq * 1.10, INVERTER_SIZES);
+  const surgeKVA = peak * st.op.surgeFactor / pf;
+  const chargeEff = Math.sqrt(clamp(st.batt.rte, 0.5, 1));
+  const chargerKW = usable > 0 ? usable / (Math.max(0.5, st.design.chargeH) * chargeEff) : 0;
+  const genReqKW = (peak + chargerKW) / clamp(st.design.targetLoad, 0.3, 1);
+  const genKVA = stdSize(genReqKW / GEN_PF, GENSET_SIZES);
+  const genKW = genKVA * GEN_PF;
+  const loadFactor = genKW > 0 ? (peak + chargerKW) / genKW : 0;
+  const rechargeH = chargerKW > 0 ? usable / (chargerKW * chargeEff) : 0;
+  const annualOutage = buildOutage(st).annual;
+  const cyclesPerYear = aut > 0 ? annualOutage / aut : 0;
+  return {e, peak, aut, dod, usable, nameplate, inverterKVA, invReq, surgeKVA,
+    chargerKW, genKVA, genKW, loadFactor, rechargeH, cyclesPerYear, valid: e > 0};
+}
+
+function pvSeries(st){
+  const y = Math.max(0, st.pv.yieldDay);
+  const raw = [];
+  for (let h = 0; h < 24; h++) raw.push(h >= 6 && h <= 18 ? Math.sin(Math.PI*(h-6)/12) : 0);
+  const sum = raw.reduce((a,b) => a+b, 0) || 1;
+  return raw.map(x => st.pv.kwp * y * x / sum);
+}
+
+const HOURMONTH = (() => {
+  const lens = [31,28,31,30,31,30,31,31,30,31,30,31];
+  const out = new Uint8Array(8760); let i = 0;
+  lens.forEach((L,m) => { for (let d = 0; d < L; d++) for (let h = 0; h < 24; h++) out[i++] = m; });
+  return out;
+})();
+
+function simulate(st, mode){
+  const sz = sizeSystem(st);
+  const prof = hourlyProfile(st);
+  const cal = buildOutage(st);
+  const rte = clamp(st.batt.rte, 0.5, 1);
+  const chargeEff = Math.sqrt(rte), disEff = Math.sqrt(rte);
+  const invCap = sz.inverterKVA * st.inv.pf * 0.95;
+  const genCap = sz.genKVA * GEN_PF * 0.95;
+  const A = st.gen.noLoadFrac * sz.genKVA * GEN_PF;
+  const B = st.gen.slope;
+  const socMax = sz.usable * 0.98;
+  const socMin = sz.usable * clamp(st.design.socMin, 0, 0.6);
+  const pv = mode === "pv" ? pvSeries(st) : null;
+  let soc = Math.min(socMax, sz.usable * 0.6);
+
+  let fuel = 0, genHours = 0, unmet = 0, served = 0, gridKWh = 0, pvKWh = 0;
+  let discharge = 0, servedBackup = 0, socLo = soc, socHi = soc;
+  let genOn = false, runH = 0;
+  const monthFuel = new Array(12).fill(0);
+  const socA = [], genA = [], outA = [];
+
+  for (let i = 0; i < 8760; i++){
+    const h = i % 24, load = prof[h];
+    const off = cal.flags[i] === 1;
+    const p = pv ? pv[h] : 0;
+    const fuelBefore = fuel;
+    let srv = 0, un = 0;
+
+    if (!off){
+      genOn = false;
+      srv = load;
+      gridKWh += load;
+      if (mode === "hybrid" || mode === "pv" || mode === "battery"){
+        let pvSurplus = 0;
+        if (p > 0){
+          const direct = Math.min(p, load);
+          gridKWh -= direct; pvKWh += direct; pvSurplus = p - direct;
+        }
+        const room0 = Math.max(0, socMax - soc);
+        const fromPv = Math.min(pvSurplus * chargeEff, room0);
+        soc += fromPv; pvKWh += fromPv / chargeEff;
+        const room = Math.max(0, (socMax - soc) / chargeEff);
+        const ac = Math.min(sz.chargerKW, room);
+        soc += ac * chargeEff; gridKWh += ac;
+      }
+    } else {
+      if (mode === "grid"){
+        un = load;
+      } else if (mode === "diesel"){
+        srv = Math.min(load, genCap);
+        un = load - srv;
+        fuel += A + B * srv;
+        genHours++;
+      } else if (mode === "battery"){
+        const avail = Math.max(0, soc - socMin);
+        const cap = Math.min(invCap, avail * disEff);
+        srv = Math.min(load, cap);
+        un = load - srv;
+        soc -= srv / disEff;
+        discharge += srv;
+      } else {
+        if (!genOn){
+          const avail = Math.max(0, soc - socMin);
+          const cap = Math.min(invCap, avail * disEff);
+          if (cap >= load - 1e-9){
+            srv = load; soc -= srv / disEff; discharge += srv;
+          } else {
+            genOn = true; runH = 0;
+          }
+        }
+        if (genOn){
+          let remain = load;
+          let pvServe = 0;
+          if (p > 0){ pvServe = Math.min(p, load); remain -= pvServe; pvKWh += pvServe; }
+          const srvGen = Math.min(remain, genCap);
+          srv = pvServe + srvGen;
+          un = remain - srvGen;
+          const surplusCap = Math.max(0, genCap - srvGen);
+          let pvSurplus = Math.max(0, p - pvServe);
+          const pvChg = Math.min(pvSurplus, Math.max(0, (socMax - soc) / chargeEff));
+          soc += pvChg * chargeEff; pvKWh += pvChg;
+          const chgAC = Math.min(sz.chargerKW, surplusCap, Math.max(0, (socMax - soc) / chargeEff));
+          soc += chgAC * chargeEff;
+          fuel += A + B * (srvGen + chgAC);
+          genHours++; runH++;
+          if (runH >= st.design.minRun && soc >= socMax * 0.92) genOn = false;
+        }
+      }
+    }
+
+    served += srv; unmet += un;
+    if (off) servedBackup += srv;
+    monthFuel[HOURMONTH[i]] += fuel - fuelBefore;
+    if (soc < socLo) socLo = soc;
+    if (soc > socHi) socHi = soc;
+    if (i < 168){ socA.push(soc / Math.max(1e-9, sz.usable)); genA.push(genOn ? 1 : 0); outA.push(off ? 1 : 0); }
+  }
+
+  const demand = prof.reduce((a,b) => a+b, 0) * 365;
+  return {mode, sz, fuel, genHours, unmet, served, demand, gridKWh, pvKWh, discharge,
+    servedBackup, monthFuel, socA, genA, outA, annualOutage: cal.annual, longest: cal.longest,
+    socLo, socHi, socMax, socMin, usable: sz.usable};
+}
+
+function financials(st, sz, sims){
+  const base = sims.diesel;
+  const prop = sims[st.scope.includePV ? "pv" : "hybrid"];
+  const battCost = sz.nameplate * st.batt.costKWh;
+  const invCost = sz.inverterKVA * st.inv.costKVA;
+  const genCost = st.scope.reuseGenset ? 0 : sz.genKVA * st.gen.costKVA;
+  const pvCost = st.scope.includePV ? st.pv.kwp * st.pv.costKwp : 0;
+  const equip = battCost + invCost + genCost + pvCost;
+  const bos = equip * st.fin.bosPct / 100;
+  const mon = st.scope.monitoring ? st.fin.monitoringCost : 0;
+  const capex = (equip + bos + mon) * (1 + st.fin.contingencyPct / 100);
+
+  const baseFuelY = base.fuel * st.fuel.price;
+  const propFuelY = prop.fuel * st.fuel.price;
+  const baseMaintY = base.genHours * st.gen.maintPerHour;
+  const propMaintY = prop.genHours * st.gen.maintPerHour;
+  const baseGridY = base.gridKWh * st.grid.tariff + st.grid.fixed * 12;
+  const propGridY = prop.gridKWh * st.grid.tariff + st.grid.fixed * 12;
+
+  const cyc = prop.discharge / Math.max(1e-9, sz.usable);
+  const battLife = Math.max(1, Math.min(st.batt.calendarLife, st.batt.cycles / Math.max(1e-9, cyc)));
+  const reserve = battLife < st.fin.lifeYears ? battCost / battLife : 0;
+  const monOpex = st.scope.monitoring ? st.fin.monitoringOpex : 0;
+
+  const baseAnnual = baseFuelY + baseMaintY + baseGridY;
+  const propAnnual = propFuelY + propMaintY + propGridY + reserve + monOpex;
+  const saving = baseAnnual - propAnnual;
+  const payback = saving > 0 ? capex / saving : Infinity;
+
+  const d = st.fin.discountPct / 100, eD = st.fin.dieselEscPct / 100, eG = st.fin.gridEscPct / 100;
+  let npv = -capex; const cum = [-capex]; let c = -capex;
+  for (let y = 1; y <= st.fin.lifeYears; y++){
+    const f = (baseFuelY * Math.pow(1+eD,y) + baseGridY * Math.pow(1+eG,y) + baseMaintY * Math.pow(1.03,y))
+            - (propFuelY * Math.pow(1+eD,y) + propGridY * Math.pow(1+eG,y) + propMaintY * Math.pow(1.03,y) + reserve + monOpex);
+    npv += f / Math.pow(1+d, y);
+    c += f; cum.push(c);
+  }
+  const crf = d === 0 ? 1/st.fin.lifeYears : (d*Math.pow(1+d,st.fin.lifeYears))/(Math.pow(1+d,st.fin.lifeYears)-1);
+  const backupKWh = Math.max(1, prop.servedBackup);
+  const lcoe = (capex*crf + propFuelY + propMaintY + reserve + monOpex) / backupKWh;
+
+  const fuelSaved = base.fuel - prop.fuel;
+  const co2Avoided = fuelSaved * 2.68 / 1000;
+  return {capex, battCost, invCost, genCost, pvCost, equip, bos, mon,
+    baseAnnual, propAnnual, saving, payback, npv, cum, reserve, battLife, monOpex,
+    lcoe, crf, fuelSaved, co2Avoided,
+    baseFuelY, propFuelY, baseMaintY, propMaintY, baseGridY, propGridY};
+}
+
+/* ============================ RENDERING ============================ */
+let LAST = null;
+
+function recalc(){
+  if (!S || !S.loads) return;
+  updateTotals(); updateOutageSummary(); renderBattFormula();
+  const sz = sizeSystem(S);
+  const sims = {
+    grid: simulate(S,"grid"), diesel: simulate(S,"diesel"),
+    battery: simulate(S,"battery"), hybrid: simulate(S,"hybrid"), pv: simulate(S,"pv")
+  };
+  const fin = financials(S, sz, sims);
+  LAST = {sz, sims, fin, st: JSON.parse(JSON.stringify(S))};
+  renderResults(S, sz, sims, fin);
+  if ($("#pane-proposal").classList.contains("on")) renderProposal();
+  autosave();
+}
+
+function kpi(cls, label, value, sub){
+  return `<div class="kpi ${cls}"><div class="k">${esc(label)}</div><div class="v">${value}${sub ? " <small>" + esc(sub) + "</small>" : ""}</div></div>`;
+}
+
+function renderResults(st, sz, sims, fin){
+  const prop = st.scope.includePV ? sims.pv : sims.hybrid;
+  const base = sims.diesel;
+
+  const W = [];
+  if (!sz.valid) W.push(["bad", t("w.noLoads")]);
+  if (sz.valid && sz.loadFactor < st.design.minLoad)
+    W.push(["warn", tf("w.lowLoad", {p: fmt(100*sz.loadFactor,0)+"%", m: fmt(100*st.design.minLoad,0)+"%"})]);
+  if (st.design.chargeH < 3 || st.design.chargeH > 6)
+    W.push(["warn", tf("w.charge", {h: fmt(st.design.chargeH,1)})]);
+  if (sz.valid && st.design.autonomyH < sims.diesel.longest)
+    W.push(["warn", tf("w.auto", {a: fmt(st.design.autonomyH,1), b: fmt(sims.diesel.longest,0)})]);
+  if (st.batt.chem !== "lifepo4" && st.batt.chem !== "gel")
+    W.push(["warn", tf("w.lead", {y: fmt(fin.battLife,1)})]);
+  const totE = st.loads.reduce((a,l) => a + loadKwh(l), 0);
+  const share = totE > 0 ? 100*sz.e/totE : 0;
+  if (sz.valid && share > 60) W.push(["warn", tf("w.share", {p: fmt(share,0)+"%"})]);
+  if (sz.valid && prop.unmet > 1) W.push(["bad", tf("w.unmet", {p: fmt(100*prop.unmet/Math.max(1,prop.demand),1)+"%"})]);
+  if (W.length === 0) W.push(["ok", t("w.ok")]);
+  $("#warnings").innerHTML = `<div class="card" style="padding:14px 18px"><h3>${esc(t("w.title"))}</h3>` + W.map(([c,m]) =>
+    `<div class="msg ${c}"><span class="ic">${c==="ok"?"✓":(c==="bad"?"✕":"!")}</span><span>${esc(m)}</span></div>`).join("") + `</div>`;
+
+  const unmetPct = prop.demand > 0 ? 100 * prop.unmet / prop.demand : 0;
+  $("#kpiGrid").innerHTML = [
+    kpi("", t("k.bank"), fmt(sz.usable,1), t("u.kwh")),
+    kpi("", t("k.bankn"), fmt(sz.nameplate,1), t("u.kwh")),
+    kpi("", t("k.inv"), fmt(sz.inverterKVA,0), t("u.kva")),
+    kpi("", t("k.gen"), fmt(sz.genKVA,0), t("u.kva")),
+    kpi("good", t("k.fuel"), fmt(fin.fuelSaved,0), t("u.l")),
+    kpi("good", t("k.payback"), isFinite(fin.payback) ? fmt(fin.payback,1) : "—", t("u.yr")),
+    kpi("good", t("k.saving"), fmtK(fin.saving), t("u.xaf")),
+    kpi("", t("k.npv"), fmtK(fin.npv), t("u.xaf")),
+    kpi("", t("k.capex"), fmtK(fin.capex), t("u.xaf")),
+    kpi("", t("k.lcoe"), fmt(fin.lcoe,0), t("u.xaf") + "/" + t("u.kwh")),
+    kpi("", t("k.hours"), fmt(base.genHours - prop.genHours,0), t("u.h")),
+    kpi(unmetPct > 1 ? "bad" : "good", t("k.unmet"), fmt(unmetPct,1), t("u.pct"))
+  ].join("");
+
+  $("#sysSub").textContent = st.meta.siteName + " · " + st.meta.city + " · " +
+    (LANG === "fr" ? "autonomie " : "autonomy ") + fmt(sz.aut,1) + " h · " +
+    (LANG === "fr" ? "coupure moyenne " : "average outage ") + fmt(sims.diesel.annualOutage/365,1) + " h/" +
+    (LANG === "fr" ? "jour" : "day");
+
+  $("#designBadge").textContent = sz.valid
+    ? (LANG === "fr" ? "Hybride diesel-batterie" : "Diesel–battery hybrid")
+    : (LANG === "fr" ? "À compléter" : "Incomplete");
+  $("#designBadge").className = "pill " + (sz.valid ? "ok" : "bad");
+
+  const rows = [
+    [t("sz.e"), fmt(sz.e,1), t("u.kwh")+"/"+(LANG==="fr"?"jour":"day")],
+    [t("sz.peak"), fmt(sz.peak,1), t("u.kw")],
+    [t("sz.aut"), fmt(sz.aut,1), t("u.h")],
+    [t("sz.usable"), fmt(sz.usable,1), t("u.kwh")],
+    [t("sz.name"), fmt(sz.nameplate,1), t("u.kwh")],
+    [t("sz.inv"), fmt(sz.inverterKVA,0), t("u.kva")],
+    [t("sz.chg"), fmt(sz.chargerKW,1), t("u.kw")],
+    [t("sz.gen"), fmt(sz.genKVA,0), t("u.kva")],
+    [t("sz.load"), fmt(100*sz.loadFactor,0), t("u.pct")],
+    [t("sz.charge"), fmt(sz.rechargeH,1), t("u.h")],
+    [t("sz.dod"), fmt(100*sz.dod,0), t("u.pct")]
+  ];
+  $("#sizingTbl").innerHTML = rows.map(([a,b,c]) =>
+    `<tr><td>${esc(a)}</td><td class="num"><strong>${b}</strong></td><td class="muted small">${esc(c)}</td></tr>`).join("");
+
+  const cost = (s, hybrid) => s.fuel*st.fuel.price + s.genHours*st.gen.maintPerHour + s.gridKWh*st.grid.tariff + st.grid.fixed*12 + (hybrid ? fin.reserve + fin.monOpex : 0);
+  const sc = [
+    [t("sc.grid"), sims.grid, false],
+    [t("sc.diesel"), sims.diesel, false],
+    [t("sc.battery"), sims.battery, true],
+    [t("sc.hybrid"), sims.hybrid, true],
+    [t("sc.pv"), sims.pv, true]
+  ];
+  $("#scenTbl").innerHTML =
+    `<thead><tr><th>${esc(t("sc.name"))}</th><th class="num">${esc(t("sc.fuel"))} (L)</th><th class="num">${esc(t("sc.hours"))}</th><th class="num">${esc(t("sc.unmet"))} (kWh)</th><th class="num">${esc(t("sc.cost"))}, M XAF</th><th class="num">CO₂, t</th></tr></thead><tbody>` +
+    sc.map(([name, s, hyb]) => `<tr${hyb && s === prop ? ' style="background:#f2f8f7"' : ""}>
+      <td>${esc(name)}</td><td class="num">${fmt(s.fuel,0)}</td><td class="num">${fmt(s.genHours,0)}</td>
+      <td class="num"${s.unmet > 1 ? ' style="color:#b42318;font-weight:600"' : ""}>${fmt(s.unmet,0)}</td>
+      <td class="num">${fmtK(cost(s,hyb))}</td><td class="num">${fmt(s.fuel*2.68/1000,1)}</td>
+    </tr>`).join("") + `</tbody>`;
+
+  $("#chartDispatch").innerHTML = dispatchChart(prop);
+  $("#chartFuel").innerHTML = fuelChart(base, prop);
+  $("#chartCash").innerHTML = cashChart(fin);
+  renderSensitivity(st, fin);
+  runTests(false);
+}
+
+/* ---------------------------- charts ---------------------------- */
+const M = {l:46, r:12, t:14, b:26};
+
+function dispatchChart(sim){
+  const W = 900, H = 240, pw = W - M.l - M.r, ph = H - M.t - M.b;
+  const x = i => M.l + (i/167) * pw;
+  const y = v => M.t + (1 - v) * ph;
+  let g = "";
+  for (let p = 0; p <= 100; p += 25){
+    g += `<line x1="${M.l}" x2="${W-M.r}" y1="${y(p/100)}" y2="${y(p/100)}" stroke="#e6eeec"/>`;
+    g += `<text x="${M.l-8}" y="${y(p/100)+4}" text-anchor="end" font-size="10" fill="#6b7f7c">${p}%</text>`;
+  }
+  let i = 0;
+  while (i < 168){
+    if (sim.outA[i] === 1){
+      let j = i; while (j < 168 && sim.outA[j] === 1) j++;
+      g += `<rect x="${x(i)}" y="${M.t}" width="${Math.max(1, x(j)-x(i))}" height="${ph}" fill="#f3d9a4" opacity=".55"/>`;
+      i = j;
+    } else i++;
+  }
+  for (let k = 0; k < 168; k++){
+    if (sim.genA[k] === 1)
+      g += `<rect x="${x(k)}" y="${M.t+ph-4}" width="${Math.max(1, pw/168)}" height="4" fill="#e8a13a"/>`;
+  }
+  let d = "";
+  for (let k = 0; k < 168; k++) d += (k ? "L" : "M") + x(k).toFixed(1) + "," + y(sim.socA[k]).toFixed(1);
+  g += `<path d="${d}" fill="none" stroke="#0f5a52" stroke-width="2"/>`;
+  for (let day = 0; day < 7; day++){
+    const xx = x(day*24);
+    g += `<text x="${xx+2}" y="${H-8}" font-size="10" fill="#6b7f7c">${LANG==="fr"?"J":"D"}${day+1}</text>`;
+  }
+  g += `<line x1="${M.l}" x2="${W-M.r}" y1="${M.t+ph}" y2="${M.t+ph}" stroke="#c9d8d5"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+
+function fuelChart(base, prop){
+  const W = 460, H = 210, pw = W - 44 - 10, ph = H - 16 - 30;
+  const max = Math.max(1, ...base.monthFuel, ...prop.monthFuel);
+  const bw = pw / 12;
+  let g = "";
+  for (let m = 0; m < 12; m++){
+    const x0 = 44 + m*bw;
+    const h1 = base.monthFuel[m]/max*ph, h2 = prop.monthFuel[m]/max*ph;
+    g += `<rect x="${x0+2}" y="${16+ph-h1}" width="${bw*0.42}" height="${h1}" fill="#b42318" opacity=".85"/>`;
+    g += `<rect x="${x0+2+bw*0.44}" y="${16+ph-h2}" width="${bw*0.42}" height="${h2}" fill="#0f5a52"/>`;
+    g += `<text x="${x0+bw/2}" y="${H-14}" text-anchor="middle" font-size="9" fill="#6b7f7c">${["J","F","M","A","M","J","J","A","S","O","N","D"][m]}</text>`;
+  }
+  g += `<line x1="44" x2="${W-10}" y1="${16+ph}" y2="${16+ph}" stroke="#c9d8d5"/>`;
+  g += `<text x="38" y="${20}" text-anchor="end" font-size="9" fill="#6b7f7c">${fmt(max,0)} L</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+
+function cashChart(fin){
+  const W = 460, H = 210, pw = W - 50 - 10, ph = H - 18 - 30;
+  const vals = fin.cum, n = vals.length - 1;
+  const max = Math.max(1, ...vals), min = Math.min(0, ...vals);
+  const span = max - min || 1;
+  const x = i => 50 + (i/n)*pw;
+  const y = v => 18 + (max - v)/span*ph;
+  let g = "";
+  g += `<line x1="50" x2="${W-10}" y1="${y(0)}" y2="${y(0)}" stroke="#9fb3af" stroke-dasharray="3 3"/>`;
+  let d = "";
+  vals.forEach((v,i) => { d += (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); });
+  g += `<path d="${d}" fill="none" stroke="#0f5a52" stroke-width="2.2"/>`;
+  g += `<path d="${d} L ${x(n)},${y(0)} L ${x(0)},${y(0)} Z" fill="#0f5a52" opacity=".08"/>`;
+  for (const v of [min, max]){
+    g += `<text x="44" y="${y(v)+3}" text-anchor="end" font-size="9" fill="#6b7f7c">${fmtK(v)}</text>`;
+  }
+  for (let yr = 0; yr <= n; yr += Math.max(1, Math.round(n/5))){
+    g += `<text x="${x(yr)}" y="${H-14}" text-anchor="middle" font-size="9" fill="#6b7f7c">${yr}</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;
+}
+
+function renderSensitivity(st, fin){
+  const cases = [];
+  const add = (label, mut) => {
+    const c = JSON.parse(JSON.stringify(st));
+    mut(c);
+    cases.push([label, evalCase(c)]);
+  };
+  cases.push([t("sens.base"), evalCase(st)]);
+  add(tf("sens.low", {p:"30%"}) + " · " + t("sens.fuel"), c => { c.fuel.price *= 0.7; });
+  add(tf("sens.high", {p:"30%"}) + " · " + t("sens.fuel"), c => { c.fuel.price *= 1.3; });
+  add(tf("sens.low", {p:"50%"}) + " · " + t("sens.outage"), c => scaleOutage(c, 0.5));
+  add(tf("sens.high", {p:"50%"}) + " · " + t("sens.outage"), c => scaleOutage(c, 1.5));
+  add(tf("sens.low", {p:"25%"}) + " · " + t("sens.batt"), c => { c.batt.costKWh *= 0.75; });
+  add(tf("sens.high", {p:"25%"}) + " · " + t("sens.batt"), c => { c.batt.costKWh *= 1.25; });
+  add(tf("sens.low", {p:"20%"}) + " · " + t("sens.load"), c => { c.loads.forEach(l => l.watts *= 0.8); });
+  add(tf("sens.high", {p:"20%"}) + " · " + t("sens.load"), c => { c.loads.forEach(l => l.watts *= 1.2); });
+
+  const maxPb = Math.max(...cases.map(c => isFinite(c[1].payback) ? c[1].payback : 0), 1);
+  $("#sensTbl").innerHTML =
+    `<thead><tr><th>${esc(LANG==="fr"?"Variante":"Case")}</th><th class="num">${esc(t("sens.payback"))}</th><th style="width:45%"></th></tr></thead><tbody>` +
+    cases.map(([label, r], idx) => {
+      const pb = r.payback;
+      const w = isFinite(pb) ? Math.min(100, 100*pb/maxPb) : 100;
+      const col = !isFinite(pb) ? "#b42318" : (pb <= 3 ? "#1d7a5f" : (pb <= 5 ? "#e8a13a" : "#b42318"));
+      return `<tr${idx===0?' style="font-weight:700"':""}><td>${esc(label)}</td>
+        <td class="num">${isFinite(pb) ? fmt(pb,1) : "—"}</td>
+        <td><div style="height:7px;background:#eef3f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:${w}%;background:${col}"></div></div></td></tr>`;
+    }).join("") + `</tbody>`;
+}
+
+function scaleOutage(st, f){
+  st.outage.windows = st.outage.windows.map(w => ({...w, end: Math.min(24, w.start + (w.end-w.start)*f)}));
+  st.outage.extraHrsWeek *= f;
+}
+
+function evalCase(st){
+  const sz = sizeSystem(st);
+  const d = simulate(st, "diesel");
+  const p = simulate(st, st.scope.includePV ? "pv" : "hybrid");
+  const f = financials(st, sz, {diesel:d, hybrid:p, pv:p});
+  return {payback:f.payback, capex:f.capex, saving:f.saving, sz, d, p};
+}
+
+/* ---------------------------- self tests ---------------------------- */
+function runTests(verbose){
+  const out = [];
+  const sz = sizeSystem(S);
+  const h = simulate(S, "hybrid");
+  const ok1 = Math.abs(h.served + h.unmet - h.demand) < Math.max(1, 1e-6*h.demand);
+  out.push([t("t.energy"), ok1]);
+  const ok2 = h.socLo >= h.socMin - 1e-3 && h.socHi <= h.socMax + 1e-3;
+  out.push([t("t.soc"), ok2]);
+  const c = JSON.parse(JSON.stringify(S)); c.design.autonomyH *= 1.5;
+  const ok3 = sizeSystem(c).nameplate > sz.nameplate || sz.nameplate === 0;
+  out.push([t("t.mono"), ok3]);
+  const d = simulate(S, "diesel");
+  out.push([t("t.payback"), h.fuel <= d.fuel + 1e-6]);
+  const pass = out.every(o => o[1]);
+  $("#testOut").innerHTML = out.map(([name, ok]) =>
+    `<div class="msg ${ok ? "ok" : "bad"}" style="padding:7px 11px"><span class="ic">${ok ? "✓" : "✕"}</span><span>${esc(name)}</span><span style="margin-left:auto;font-weight:700">${esc(ok ? t("t.pass") : t("t.fail"))}</span></div>`).join("") +
+    `<p class="small muted" style="margin:6px 0 0">${pass ? "4/4" : out.filter(o=>o[1]).length + "/4"} · ${fmt(S.loads.filter(l=>l.critical).length,0)} ${LANG==="fr"?"charges critiques":"critical loads"}</p>`;
+  return pass;
+}
+
+/* ---------------------------- proposal ---------------------------- */
+function renderProposal(){
+  const el = $("#proposal");
+  if (!el || !LAST) return;
+  const {sz, sims, fin, st} = LAST;
+  const prop = st.scope.includePV ? sims.pv : sims.hybrid;
+  const base = sims.diesel;
+  const crit = st.loads.filter(l => l.critical);
+  const unmetPct = prop.demand > 0 ? 100*prop.unmet/prop.demand : 0;
+  const uptime = fmt(100 - unmetPct, 1);
+  const fuelPct = base.fuel > 0 ? 100*(base.fuel - prop.fuel)/base.fuel : 0;
+  const list = crit.slice(0, 6).map(l => l.desc).join(", ") + (crit.length > 6
+    ? (LANG === "fr" ? ` et ${crit.length-6} autres` : ` and ${crit.length-6} more`) : "");
+
+  el.innerHTML = `
+  <div class="pr-head">
+    <div><div style="font-weight:800;letter-spacing:.14em;font-size:18px;color:#0b3d38">FIN<span style="color:#c9821f">TRUST</span></div>
+      <div style="font-size:12px;color:#6b7f7c;margin-top:2px">${esc(t("app.tagline"))}</div></div>
+    <div class="who"><strong>${esc(t("pr.doc"))}</strong><br>${esc(t("pr.date"))}: ${esc(st.meta.date)}<br>${esc(st.meta.consultant)}</div>
+  </div>
+  <h1 style="margin-top:18px">${esc(st.meta.siteName || "—")}</h1>
+  <p class="muted" style="margin:2px 0 0">${esc(sectorLabel(st.meta.sector))} · ${esc(st.meta.city)} · ${esc(st.meta.country)}</p>
+
+  <div class="kpis" style="margin-top:18px">
+    ${kpi("good", t("pr.kpiSave"), fmtK(fin.saving), "XAF/"+t("u.yr"))}
+    ${kpi("good", t("pr.kpiPay"), isFinite(fin.payback)?fmt(fin.payback,1):"—", t("u.yr"))}
+    ${kpi("good", t("pr.kpiFuel"), fmt(fin.fuelSaved,0), t("u.l")+"/"+t("u.yr"))}
+    ${kpi("good", t("pr.kpiUp"), uptime, t("u.pct"))}
+  </div>
+  <div id="prChartAnchor"></div>
+
+  <h2>${esc(t("pr.exec"))}</h2>
+  <p>${esc(tf("pr.exec1", {site: st.meta.siteName, h: fmt(base.annualOutage/365, 1)}))}</p>
+  <p>${esc(tf("pr.exec2", {kw: fmt(sz.peak,1), list: list, a: fmt(sz.aut,0), c: fmt(sz.rechargeH,1)}))}</p>
+
+  <h2>${esc(t("pr.crit"))}</h2>
+  <table><thead><tr><th>${esc(t("ld.desc"))}</th><th class="num">${esc(t("ld.kwh"))}</th><th class="num">${esc(t("sz.peak"))}</th></tr></thead><tbody>
+  ${crit.map(l => `<tr><td>${esc(l.desc)}</td><td class="num">${fmt(loadKwh(l),1)}</td><td class="num">${fmt(loadPeak(l),1)} kW</td></tr>`).join("")}
+  <tr style="font-weight:700"><td>${esc(t("sz.e"))}</td><td class="num">${fmt(sz.e,1)}</td><td class="num">${fmt(sz.peak,1)} kW</td></tr>
+  </tbody></table>
+
+  <h2>${esc(t("pr.fin"))}</h2>
+  <p>${esc(tf("pr.fin1", {l: fmt(prop.fuel,0), lb: fmt(base.fuel,0), p: fmt(fuelPct,0)+"%", x: money(fin.fuelSaved*st.fuel.price), hb: fmt(base.genHours,0), hh: fmt(prop.genHours,0)}))}</p>
+  <p>${esc(tf("pr.fin2", {capex: money(fin.capex), save: money(fin.saving), pb: fmt(fin.payback,1), npv: money(fin.npv), life: fmt(st.fin.lifeYears,0), d: fmt(st.fin.discountPct,1)+"%"}))}</p>
+  <table><thead><tr><th></th><th class="num">${esc(t("sc.diesel"))}</th><th class="num">${esc(t("sc.hybrid"))}</th><th class="num">${esc(t("k.saving"))}</th></tr></thead><tbody>
+    <tr><td>${esc(t("sc.fuel"))} (L/${t("u.yr")})</td><td class="num">${fmt(base.fuel,0)}</td><td class="num">${fmt(prop.fuel,0)}</td><td class="num">${fmt(fin.fuelSaved,0)}</td></tr>
+    <tr><td>${esc(t("sc.hours"))}</td><td class="num">${fmt(base.genHours,0)}</td><td class="num">${fmt(prop.genHours,0)}</td><td class="num">${fmt(base.genHours-prop.genHours,0)}</td></tr>
+    <tr><td>${esc(t("sc.cost"))} (XAF)</td><td class="num">${fmtK(fin.baseAnnual)}</td><td class="num">${fmtK(fin.propAnnual)}</td><td class="num">${fmtK(fin.saving)}</td></tr>
+    <tr><td>${esc(t("sc.co2"))} (t/${t("u.yr")})</td><td class="num">${fmt(base.fuel*2.68/1000,1)}</td><td class="num">${fmt(prop.fuel*2.68/1000,1)}</td><td class="num">${fmt(fin.co2Avoided,1)}</td></tr>
+  </tbody></table>
+
+  <h2>${esc(t("pr.env"))}</h2>
+  <p>${esc(tf("pr.env1", {co2: fmt(fin.co2Avoided,1), hrs: fmt(base.genHours-prop.genHours,0)}))}</p>
+
+  <h2>${esc(t("pr.scope"))}</h2>
+  <p>${esc(tf("pr.scope1", {gen: st.scope.reuseGenset ? t("pr.genReuse") : tf("pr.genNew", {k: fmt(sz.genKVA,0)})}))}</p>
+
+  <h2>${esc(t("pr.assump"))}</h2>
+  <p>${esc(t("pr.assump1"))}</p>
+
+  <h2>${esc(t("pr.next"))}</h2>
+  <p>${esc(t("pr.next1"))}</p>
+
+  <div class="sign"><div>${esc(t("pr.sign1"))}</div><div>${esc(t("pr.sign2"))}</div></div>
+  <div class="disclaimer">${esc(t("foot.1"))} · ${esc(t("foot.2"))} · ${esc(st.meta.date)}</div>`;
+
+  const holder = document.createElement("div");
+  holder.className = "chart prchart";
+  holder.style.marginTop = "14px";
+  holder.innerHTML = `<div style="font-size:12px;font-weight:700;color:#0f5a52;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">${esc(t("rs.dispatch"))}</div>` +
+    dispatchChart(prop) +
+    `<div class="legend">
+      <span><i style="background:#0f5a52"></i>${esc(t("rs.lg1"))}</span>
+      <span><i style="background:#f3d9a4"></i>${esc(t("rs.lg2"))}</span>
+      <span><i style="background:#e8a13a"></i>${esc(t("rs.lg3"))}</span>
+    </div>`;
+  const anchor = el.querySelector("#prChartAnchor");
+  if (anchor) anchor.appendChild(holder);
+}
+
+function sectorLabel(s){
+  const k = "sector." + s;
+  return (I18N[LANG] && I18N[LANG][k]) || s;
+}
+
+/* ---------------------------- boot ---------------------------- */
+function boot(){
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw){
+      const o = JSON.parse(raw);
+      if (o && o.state && Array.isArray(o.state.loads) && o.state.design){
+        S = mergeDefaults(o.state, demoState());
+        if (o.lang === "en" || o.lang === "fr") LANG = o.lang;
+      }
+    }
+  } catch(e){ /* private mode or corrupt storage: use the demo */ }
+
+  let mx = 1;
+  S.loads.forEach(l => { if (l.id >= mx) mx = l.id + 1; });
+  S.outage.windows.forEach(w => { if (w.id >= mx) mx = w.id + 1; });
+  UID = mx;
+  bindAll();
+  fillPresets();
+  renderLoads();
+  renderWindows();
+  updateTotals();
+  updateOutageSummary();
+  applyI18n();
+  recalc();
+}
+
+/* ---------------------------- save / load ---------------------------- */
+const LS_KEY = "fintrust.sizer.v1";
+
+function autosave(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify({state:S, lang:LANG, ts:Date.now()})); }
+  catch(e){ /* storage full or blocked — saving to file still works */ }
+}
+
+function resetProject(){
+  if (!confirm(t("msg.resetq"))) return;
+  try { localStorage.removeItem(LS_KEY); } catch(e){}
+  S = demoState();
+  boot();
+  go("project");
+}
+
+async function shareProject(){
+  const name = (S.meta.siteName || "fintrust-project").replace(/[^\w\-]+/g, "-") + ".json";
+  const payload = {app:"fintrust-sizer", version:1, lang:LANG, state:S};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+  try {
+    if (navigator.canShare && typeof File !== "undefined"){
+      const file = new File([blob], name, {type:"application/json"});
+      if (navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:name, text:(S.meta.siteName || "Fintrust") + " — " + t("app.tagline")});
+        return;
+      }
+    }
+  } catch(e){
+    if (e && e.name === "AbortError") return;
+  }
+  saveProject();
+}
+
+function saveProject(){
+  const data = {app:"fintrust-sizer", version:1, lang:LANG, state:S};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (S.meta.siteName || "fintrust-project").replace(/[^\w\-]+/g, "-") + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function loadProject(ev){
+  const f = ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const o = JSON.parse(r.result);
+      const st = o.state || o;
+      if (!st.loads || !st.meta || !st.design) throw new Error("bad");
+      S = mergeDefaults(st, demoState());
+      if (o.lang === "fr" || o.lang === "en") LANG = o.lang;
+      boot();
+    } catch(e){
+      alert(t("msg.badfile"));
+    }
+  };
+  r.readAsText(f);
+  ev.target.value = "";
+}
+
+function mergeDefaults(src, def){
+  if (Array.isArray(def)) return Array.isArray(src) ? src : def;
+  if (def && typeof def === "object"){
+    const out = {};
+    const keys = new Set([...Object.keys(def), ...Object.keys(src || {})]);
+    keys.forEach(k => {
+      out[k] = (src && k in src) ? mergeDefaults(src[k], def[k]) : def[k];
+    });
+    return out;
+  }
+  return src === undefined ? def : src;
+}
+
+document.querySelectorAll("nav.tabs button").forEach(b => {
+  b.addEventListener("click", () => go(b.dataset.pane));
+});
+
+/* keep the latest language choice, then start */
+boot();
+
+/* PWA: only active when the file is served over http(s). Silent on file://. */
+(function(){
+  if (location.protocol !== "http:" && location.protocol !== "https:") return;
+  if (!("serviceWorker" in navigator)) return;
+  const reg = () => navigator.serviceWorker.register("sw.js").catch(() => {});
+  if (document.readyState === "complete") reg();
+  else window.addEventListener("load", reg);
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
